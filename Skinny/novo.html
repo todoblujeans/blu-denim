@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BLU Denim — Novo</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+
+  <style>
+    .topbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .back-link { text-decoration:none; color:#666; font-weight:600; }
+    .back-link:hover { text-decoration:underline; }
+
+    .product-layout { display:grid; grid-template-columns:1.2fr 1fr; gap:1.25rem; align-items:start; }
+    @media (max-width: 900px) { .product-layout { grid-template-columns:1fr; } }
+
+    .product-gallery .slider-container { max-width: 100%; border-radius: 12px; position:relative; }
+    .product-gallery .slide { display:none; }
+    .product-gallery .slide.active { display:block; }
+    .product-gallery .slide img { width:100%; height:auto; object-fit:cover; display:block; }
+    .product-actions { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1rem; }
+
+    .nav { position:absolute; top:50%; transform:translateY(-50%); background:#00000088; color:#fff; border:none; padding:.4rem .5rem; border-radius:8px; cursor:pointer; }
+    .nav.prev { left:8px; } .nav.next { right:8px; }
+    .dots { display:flex; gap:6px; justify-content:center; margin-top:.5rem; }
+    .dots button { width:8px; height:8px; border-radius:50%; border:none; background:#ddd; }
+    .dots button.active { background:#333; }
+
+    /* 🔹 Modelos similares */
+    .related .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+      place-items: center;
+    }
+    .related .card {
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: .75rem;
+      text-align: center;
+      max-width: 220px;
+    }
+    .related .thumb-slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      width: 100%;
+      aspect-ratio: 2/3;
+      max-height: 260px;
+      background:#f7f7f7;
+      margin-bottom: .5rem;
+    }
+    .related .thumb-slide { display:none; width:100%; height:100%; }
+    .related .thumb-slide.active { display:block; }
+    .related .thumb-slide img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:8px;
+    }
+    .related .thumb-dots {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 4px;
+    }
+    .related .thumb-dots button {
+      width:5px; height:5px;
+      border-radius:50%;
+      border:none;
+      background:#fff;
+      opacity:.5;
+    }
+    .related .thumb-dots button.active { opacity:1; }
+
+    /* 🔹 Estilo precio normal + oferta */
+    .price-old {
+      color: #9aa0a6;
+      text-decoration: line-through;
+      margin-right: .5rem;
+      font-weight: 400;
+    }
+    .price-new {
+      color: #e53935;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="topbar">
+      <a class="back-link" href="../index.html">← Inicio</a>
+      <h1 style="margin:0; font-family:'Playfair Display',serif;">Novo</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="product-layout">
+      <!-- Galería grande (5 fotos) -->
+      <div class="product-gallery">
+        <div class="slider-container" id="slider">
+          <button class="nav prev" aria-label="Imagen anterior" id="prevBtn">◀</button>
+
+          <div class="slide active"><img src="../img/skinny/novo1.jpg" alt="Novo — frente"></div>
+          <div class="slide"><img src="../img/skinny/novo2.jpg" alt="Novo — detalle frente"></div>
+          <div class="slide"><img src="../img/skinny/novo3.jpg" alt="Novo — costado"></div>
+          <div class="slide"><img src="../img/skinny/novo4.jpg" alt="Novo — espalda"></div>
+         
+
+          <button class="nav next" aria-label="Imagen siguiente" id="nextBtn">▶</button>
+          <div class="dots" id="dots"></div>
+        </div>
+      </div>
+
+      <!-- Info y compra -->
+      <section>
+        <h2>Descripción</h2>
+        <p class="muted">
+          Jeans de color <strong>negro</strong>, modelo skinny de <strong>un botón</strong> y <strong>tiro alto</strong>.
+          Hecho con <strong>hilo negro</strong> y aplicaciones de color negro. Bolsillos traseros simples.
+          Tela elasticada y calce cómodo para uso diario.
+        </p>
+
+        <!-- Precio normal + tallas + stock -->
+        <p class="price" id="price-novo"
+           data-detalle="22990"
+           data-sizes="34,36,38,40,42,44"
+           data-stock="10">
+          $22.990
+        </p>
+
+        <!-- Botones -->
+        <div class="product-actions">
+          <a class="btn" id="buy-novo" href="#" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+          <a class="btn outline" href="./index.html">Volver a Skinny</a>
+        </div>
+
+        <h3 style="margin-top:1.25rem;">Detalles técnicos</h3>
+        <ul>
+          <li>Skinny • <strong>Tiro alto</strong> • Un botón</li>
+          <li>Tela elasticada</li>
+          <li>Tallas: 34 al 44</li>
+          <li><strong>TALLAS REALES</strong></li>
+          <li>Color: NEGRO</li>
+        </ul>
+        <p class="muted">SKU: 12345708L</p>
+      </section>
+    </section>
+
+    <!-- 🔹 Modelos similares -->
+    <section class="related">
+      <h2>Modelos similares</h2>
+      <div class="grid">
+
+        <!-- Similar: ANASTASIA (precio normal) -->
+        <article class="card product"
+          data-sku="12345727L" data-name="Anastasia"
+          data-detalle="22990" data-sizes="34,36,38,40,42,44"
+          data-stock="9">
+          <div class="thumb-slider" data-autoplay="true">
+            <div class="thumb-slide active"><img src="../img/skinny/anastasia1.jpg" alt="Anastasia — frente"></div>
+            <div class="thumb-slide"><img src="../img/skinny/anastasia2.jpg" alt="Anastasia — detalle"></div>
+            <div class="thumb-slide"><img src="../img/skinny/anastasia3.jpg" alt="Anastasia — costado"></div>
+            <div class="thumb-slide"><img src="../img/skinny/anastasia4.jpg" alt="Anastasia — espalda"></div>
+            <div class="thumb-slide"><img src="../img/skinny/anastasia5.jpg" alt="Anastasia — look completo"></div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h3>ANASTASIA</h3>
+          <p class="muted">Skinny • Tiro alto</p>
+          <p class="price">$22.990</p>
+          <div class="product-actions">
+            <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+            <a class="btn outline" href="anastasia.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- Similar: BORNERO (en oferta) -->
+        <article class="card product"
+          data-sku="jeansbornero" data-name="Bornero"
+          data-detalle="16990" data-sizes="34,36,38,40,42,44"
+          data-stock="12">
+          <div class="thumb-slider" data-autoplay="true">
+            <div class="thumb-slide active"><img src="../img/skinny/bornero1.jpg" alt="Bornero — frente"></div>
+            <div class="thumb-slide"><img src="../img/skinny/bornero2.jpg" alt="Bornero — detalle"></div>
+            <div class="thumb-slide"><img src="../img/skinny/bornero3.jpg" alt="Bornero — costado"></div>
+            <div class="thumb-slide"><img src="../img/skinny/bornero4.jpg" alt="Bornero — espalda"></div>
+            <div class="thumb-slide"><img src="../img/skinny/bornero5.jpg" alt="Bornero — look completo"></div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h3>BORNERO</h3>
+          <p class="muted">Skinny • Pretina ancha</p>
+          <p class="price">
+            <span class="price-old">$22.990</span>
+            <span class="price-new">$16.990</span>
+          </p>
+          <div class="product-actions">
+            <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+            <a class="btn outline" href="bornero.html">Ver detalles</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>© <span id="year"></span> BLU Denim*</p>
+  </footer>
+
+  <script src="../main.js"></script>
+  <script>
+    // Slider grande de la ficha NOVO
+    (function(){
+      const sc = document.getElementById('slider');
+      if (!sc) return;
+      const slides = sc.querySelectorAll('.slide');
+      const prev = document.getElementById('prevBtn');
+      const next = document.getElementById('nextBtn');
+      const dotsC = document.getElementById('dots');
+      let idx = 0; const dots = [];
+
+      function render(){
+        slides.forEach((s,i)=> s.classList.toggle('active', i===idx));
+        dots.forEach((d,i)=> d.classList.toggle('active', i===idx));
+      }
+      function nextSlide(){ idx=(idx+1)%slides.length; render(); }
+      function prevSlide(){ idx=(idx-1+slides.length)%slides.length; render(); }
+      let t=null; function start(){ t=setInterval(nextSlide, 4000);} function stop(){ if(t)clearInterval(t); }
+      function restart(){ stop(); start(); }
+
+      slides.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.addEventListener('click', ()=>{ idx = i; render(); restart(); });
+        dotsC.appendChild(b); dots.push(b);
+      });
+
+      if (prev) prev.addEventListener('click', ()=>{ prevSlide(); restart(); });
+      if (next) next.addEventListener('click', ()=>{ nextSlide(); restart(); });
+      sc.addEventListener('mouseenter', stop); sc.addEventListener('mouseleave', start);
+
+      render(); start();
+    })();
+
+    // Mini sliders auto en tarjetas similares
+    (function(){
+      document.querySelectorAll('.thumb-slider').forEach((wrap)=>{
+        const slides = wrap.querySelectorAll('.thumb-slide');
+        const dotsC = wrap.querySelector('.thumb-dots');
+        let i = 0; const dots=[];
+        function render(){
+          slides.forEach((s,idx)=> s.classList.toggle('active', idx===i));
+          dots.forEach((d,idx)=> d.classList.toggle('active', idx===i));
+        }
+        function next(){ i=(i+1)%slides.length; render(); }
+        let tt=null; function start(){ tt=setInterval(next, 3000);} function stop(){ if(tt) clearInterval(tt); }
+        function restart(){ stop(); start(); }
+
+        slides.forEach((_, idx)=>{
+          const b=document.createElement('button');
+          b.addEventListener('click', ()=>{ i=idx; render(); restart(); });
+          dotsC.appendChild(b); dots.push(b);
+        });
+
+        wrap.addEventListener('mouseenter', stop);
+        wrap.addEventListener('mouseleave', start);
+        render(); start();
+      });
+    })();
+
+    // Enlace de compra principal
+    document.addEventListener('DOMContentLoaded', () => {
+      comprarDesdeFicha('#buy-novo', '#price-novo', 'Novo', '12345708L');
+    });
+
+    // Año footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+

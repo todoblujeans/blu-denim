@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BLU Denim — Cargos</title>
+
+  <!-- Fuentes y estilos globales (mismos del sitio) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+
+  <style>
+    /* ==== Mantiene el mismo look & feel ==== */
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    .back-link{color:#666;text-decoration:none;font-weight:600}
+    .back-link:hover{text-decoration:underline}
+
+    .toolbar{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:.75rem 0}
+    .toolbar select,.toolbar input{padding:.45rem .6rem;border:1px solid #ddd;border-radius:10px}
+    .badge{display:inline-block;font-size:.75rem;padding:.2rem .5rem;border-radius:999px;background:#111;color:#fff}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+    .card{border:1px solid #eee;border-radius:14px;padding:.75rem;text-align:center}
+    .product-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem}
+
+    /* Mini-slider en cards */
+    .thumb-slider{position:relative;overflow:hidden;border-radius:10px;width:100%;aspect-ratio:2/3;background:#f7f7f7;margin-bottom:.5rem}
+    .thumb-slide{display:none;width:100%;height:100%}
+    .thumb-slide.active{display:block}
+    .thumb-slide img{width:100%;height:100%;object-fit:cover}
+    .thumb-dots{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+    .thumb-dots button{width:5px;height:5px;border-radius:50%;border:none;background:#fff;opacity:.5;cursor:pointer}
+    .thumb-dots button.active{opacity:1}
+
+    /* Precios */
+    .price-old{color:#9aa0a6;text-decoration:line-through;margin-right:.4rem;font-weight:400}
+    .price-new{color:#e53935;font-weight:800}
+
+    /* Badge "¡Bajo stock!" */
+    .stock-badge{
+      position:absolute;
+      top:10px;
+      left:10px;
+      background:#ff5a8b;
+      color:#fff;
+      font-size:.8rem;
+      font-weight:700;
+      padding:.25rem .6rem;
+      border-radius:999px;
+      box-shadow:0 1px 2px rgba(0,0,0,.08);
+      pointer-events:none;
+    }
+  </style>
+</head>
+<body>
+<header class="container">
+  <div class="topbar">
+    <a class="back-link" href="../index.html">← Inicio</a>
+    <h1 style="margin:0;font-family:'Playfair Display',serif;">Cargos</h1>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Barra de filtros/orden -->
+  <div class="toolbar">
+    <span class="badge">Cargos</span>
+    <label>Talla:
+      <select id="f-size">
+        <option value="">Todas</option>
+        <option>34</option><option>36</option><option>38</option>
+        <option>40</option><option>42</option><option>44</option>
+      </select>
+    </label>
+    <label>Color:
+      <select id="f-color">
+        <option value="">Todos</option>
+        <option value="negro">Negro</option>
+        <option value="arena">Celeste</option>
+        <option value="verde">Azul</option>
+        <option value="gris">Gris</option>
+        <option value="caqui">Gráfito</option>
+      </select>
+    </label>
+    <label>Orden:
+      <select id="f-sort">
+        <option value="name">Nombre</option>
+        <option value="priceAsc">Precio ↑</option>
+        <option value="priceDesc">Precio ↓</option>
+      </select>
+    </label>
+    <input id="f-q" type="search" placeholder="Buscar modelo...">
+  </div>
+
+  <!-- Grid de productos -->
+  <section id="grid" class="grid">
+    <!-- CARD: ALASKA -->
+    <article class="card product"
+      data-sku="12345808L" data-name="ALASKA"
+      data-color="blanco" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+         <div class="offer-badge">OFERTA</div>
+        <div class="thumb-slide active"><img src="../img/cargos/alaska1.jpg" alt="alaska — frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/alaska2.jpg" alt="alaska — frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/alaska3.jpg" alt="alaska — frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/alaska4.jpg" alt="alaska — frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/alaska5.jpg" alt="alaska — frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>ALASKA</h3>
+      <p class="muted">Cargo • Tiro alto</p>
+      <p>
+        <span class="price-old">$23.990</span>
+        <span class="price-new">$18.990</span>
+    </p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../Cargos/alaska.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD: mENDOZA(OFERTA) -->
+    <article class="card product"
+      data-sku="12345791L" data-name="Mendoza"
+      data-color="azul" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+        <div class="thumb-slide active"><img src="../img/cargos/mendoza1.jpg" alt="Mendoza — frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/mendoza2.jpg" alt="Mendoza — frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/mendoza3.jpg" alt="Mendoza — frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/mendoza4.jpg" alt="Mendoza — frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/mendoza5.jpg" alt="Mendoza — frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>MENDOZA</h3>
+      <p class="muted">Cargo • Tiro Alto </p>
+      <p class="price">
+    <p class="price">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../Cargos/mendoza.html">Ver detalles</a>
+      </div>
+    </article>
+
+     <!-- CARD: Milan (OFERTA) -->
+    <article class="card product"
+      data-sku="12345757L" data-name="Milan"
+      data-color="gráfito" data-price="22990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+        <div class="offer-badge">OFERTA</div>
+        <div class="thumb-slide active"><img src="../img/cargos/milan1.jpg" alt="Milan — frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/milan2.jpg" alt="Milan — frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/milan3.jpg" alt="Milan — frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/milan4.jpg" alt="Milan — frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/milan5.jpg" alt="Milan — frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>MILAN</h3>
+      <p class="muted">Cargo • Skinny </p>
+      <p class="price">
+        <span class="price-old">$22.990</span>
+        <span class="price-new">$17.990</span>
+      </p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../Cargos/milan.html">Ver detalles</a>
+      </div>
+    </article>
+
+     <!-- CARD: Queens (OFERTA) -->
+    <article class="card product"
+      data-sku="12345800L" data-name="Queens"
+      data-color="azul" data-price="22990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+        <div class="offer-badge">OFERTA</div>
+        <div class="thumb-slide active"><img src="../img/cargos/queens1.jpg" alt="Queens — frente"></div>
+       <div class="thumb-slide active"><img src="../img/cargos/queens2.jpg" alt="Queens — frente"></div>
+       <div class="thumb-slide active"><img src="../img/cargos/queens3.jpg" alt="Queens — frente"></div>
+       <div class="thumb-slide active"><img src="../img/cargos/queens4.jpg" alt="Queens — frente"></div>
+       <div class="thumb-slide active"><img src="../img/cargos/queens5.jpg" alt="Queens — frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>QUEENS</h3>
+      <p class="muted">Cargo • Skinny </p>
+      <p class="price">
+        <span class="price-old">$22.990</span>
+        <span class="price-new">$17.990</span>
+      </p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../Cargos/queens.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD: SALTA -->
+    <article class="card product"
+      data-sku="12345790L" data-name="Salta"
+      data-color="Gris" data-price="23.990"
+      data-sizes="34,36,38,40,42,44" data-stock="6">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+        <div class="thumb-slide active"><img src="../img/cargos/salta1.jpg" alt="salta— frente"></div>
+       <div class="thumb-slide active"><img src="../img/cargos/salta2.jpg" alt="salta— frente"></div>
+       <div class="thumb-slide active"><img src="../img/cargos/salta3.jpg" alt="salta— frente"></div>
+       <div class="thumb-slide active"><img src="../img/cargos/salta4.jpg" alt="salta— frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>SALTA</h3> Cargo • Tiro alto</p>
+      <p class="price">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../Cargos/salta.html">Ver detalles</a>
+      </div>
+    </article>
+
+   
+
+    <!-- CARD: STELA -->
+    <article class="card product"
+      data-sku="12345803L" data-name="Stela"
+      data-color="Celeste" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+        <div class="thumb-slide active"><img src="../img/cargos/stela1.jpg" alt="Stela— frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/stela2.jpg" alt="Stela— frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/stela3.jpg" alt="Stela— frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/stela4.jpg" alt="Stela— frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/stela5.jpg" alt="Stela— frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>STELA</h3>
+      <p class="muted">Cargo • Tiro alto</p>
+      <p class="price">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../Cargos/stela.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD: Armenia -->
+    <article class="card product"
+      data-sku="12345806L" data-name="Armenia Flare"
+      data-color="gris" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="9">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/armenia2.jpg" alt="Armenia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/armenia3.jpg" alt="Armenia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/armenia4.jpg" alt="Armenia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/armenia5.jpg" alt="Armenia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/armenia6.jpg" alt="Armenia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/armenia7.jpg" alt="Armenia — frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>ARMENIA</h3>
+      <p class="muted">Flare • Tiro alto • Cargo</p>
+      <p class="price">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../Flare/armenia.html">Ver detalles</a>
+      </div>
+    </article>
+
+      <!-- CARD: MÉXICO BLACK(ejemplo sin oferta) -->
+    <article class="card product"
+      data-sku="12345799L" data-name="Mexico black"
+      data-color="negro" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/mexicoblack1.jpg" alt="mexico black— frente"></div>
+         <div class="thumb-slide active"><img src="../img/flare/mexicoblack2.jpg" alt="mexico black— frente"></div>
+          <div class="thumb-slide active"><img src="../img/flare/mexicoblack3.jpg" alt="mexico black— frente"></div>
+           <div class="thumb-slide active"><img src="../img/flare/mexicoblack4.jpg" alt="mexico black— frente"></div>
+       
+    
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>MEXICO BLACK</h3>
+      <p class="muted">Flare • Tiro alto • Cargo </p>
+      <p class="negro">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../Flare/mexicoblack.html">Ver detalles</a>
+      </div>
+    </article>
+
+       <!-- CARD: York (ejemplo sin oferta) -->
+    <article class="card product"
+      data-sku="12345821L" data-name="York"
+      data-color="azul" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/york1.jpg" alt="york frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/york2.jpg" alt="york frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/york3.jpg" alt="york frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/york4.jpg" alt="york frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/york5.jpg" alt="york frente"></div>
+        <div class="thumb-dots"></div>
+</div>
+    <h3>YORK</h3>
+      <p class="muted">Flare • Tiro alto • Cargo </p>
+      <p class="azul">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../Flare/york.html">Ver detalles</a>
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<footer class="container">
+  <p>© <span id="year"></span> BLU Denim*</p>
+</footer>
+
+<!-- JS global del sitio -->
+<script src="../main.js"></script>
+<script>
+  // ==== Mini-sliders automáticos en las cards ====
+  (function(){
+    document.querySelectorAll('.thumb-slider').forEach((wrap)=>{
+      const slides = wrap.querySelectorAll('.thumb-slide');
+      const dotsC  = wrap.querySelector('.thumb-dots');
+      let i = 0; const dots = [];
+
+      function render(){
+        slides.forEach((s,idx)=> s.classList.toggle('active', idx===i));
+        dots.forEach((d,idx)=> d.classList.toggle('active', idx===i));
+      }
+      function next(){ i=(i+1)%slides.length; render(); }
+
+      slides.forEach((_, idx)=>{
+        const b = document.createElement('button');
+        b.addEventListener('click', ()=>{ i=idx; render(); restart(); });
+        dotsC.appendChild(b); dots.push(b);
+      });
+
+      let tt=null; function start(){ tt=setInterval(next, 3000); }
+      function stop(){ if(tt) clearInterval(tt); }
+      function restart(){ stop(); start(); }
+
+      wrap.addEventListener('mouseenter', stop);
+      wrap.addEventListener('mouseleave', start);
+      render(); start();
+    });
+  })();
+
+  // ====== Mostrar "¡Bajo stock!" según data-stock ======
+  (function(){
+    const UMBRAL = 5;
+    document.querySelectorAll('.product').forEach(card=>{
+      const stock = parseInt(card.dataset.stock || '999', 10);
+      if (stock <= UMBRAL) {
+        const slider = card.querySelector('.thumb-slider');
+        if (slider && !slider.querySelector('.stock-badge')) {
+          const badge = document.createElement('div');
+          badge.className = 'stock-badge';
+          badge.textContent = '¡Bajo stock!';
+          slider.appendChild(badge);
+        }
+      }
+    });
+  })();
+
+  // ==== Filtros y orden ====
+  (function(){
+    const grid  = document.getElementById('grid');
+    const fSize = document.getElementById('f-size');
+    const fColor= document.getElementById('f-color');
+    const fSort = document.getElementById('f-sort');
+    const fQ    = document.getElementById('f-q');
+
+    function apply(){
+      const q = (fQ.value||'').trim().toLowerCase();
+      const size = fSize.value;
+      const color= fColor.value;
+
+      const items = [...grid.querySelectorAll('.product')];
+      items.forEach(card=>{
+        const name  = (card.dataset.name||'').toLowerCase();
+        const sizes = (card.dataset.sizes||'').split(',');
+        const cc    = (card.dataset.color||'').toLowerCase();
+        let ok = true;
+        if (q && !name.includes(q)) ok = false;
+        if (size && !sizes.includes(size)) ok = false;
+        if (color && cc !== color) ok = false;
+        card.style.display = ok ? '' : 'none';
+      });
+
+      const visibles = items.filter(c=>c.style.display!=='none');
+      visibles.sort((a,b)=>{
+        if (fSort.value==='priceAsc')  return (+a.dataset.price)-(+b.dataset.price);
+        if (fSort.value==='priceDesc') return (+b.dataset.price)-(+a.dataset.price);
+        return (a.dataset.name||'').localeCompare(b.dataset.name||'');
+      }).forEach(el=>grid.appendChild(el));
+    }
+
+    [fSize,fColor,fSort,fQ].forEach(el=>el.addEventListener('input', apply));
+    apply();
+  })();
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

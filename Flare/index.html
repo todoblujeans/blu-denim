@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BLU Denim — Flare</title>
+
+  <!-- Fuentes y estilos globales (mismos del sitio) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+
+  <style>
+    /* ==== Mantiene el mismo look & feel que otras categorías ==== */
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    .back-link{color:#666;text-decoration:none;font-weight:600}
+    .back-link:hover{text-decoration:underline}
+
+    .toolbar{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:.75rem 0}
+    .toolbar select,.toolbar input{padding:.45rem .6rem;border:1px solid #ddd;border-radius:10px}
+    .badge{display:inline-block;font-size:.75rem;padding:.2rem .5rem;border-radius:999px;background:#111;color:#fff}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+    .card{border:1px solid #eee;border-radius:14px;padding:.75rem;text-align:center}
+    .product-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem}
+
+    /* Mini-slider en cards */
+    .thumb-slider{position:relative;overflow:hidden;border-radius:10px;width:100%;aspect-ratio:2/3;background:#f7f7f7;margin-bottom:.5rem}
+    .thumb-slide{display:none;width:100%;height:100%}
+    .thumb-slide.active{display:block}
+    .thumb-slide img{width:100%;height:100%;object-fit:cover}
+    .thumb-dots{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+    .thumb-dots button{width:5px;height:5px;border-radius:50%;border:none;background:#fff;opacity:.5;cursor:pointer}
+    .thumb-dots button.active{opacity:1}
+
+    /* Precios coherentes */
+    .price-old{color:#9aa0a6;text-decoration:line-through;margin-right:.4rem;font-weight:400}
+    .price-new{color:#e53935;font-weight:800}
+
+    /* Badge "¡Bajo stock!" */
+    .stock-badge{
+      position:absolute;
+      top:10px;
+      left:10px;
+      background:#ff5a8b;
+      color:#fff;
+      font-size:.8rem;
+      font-weight:700;
+      padding:.25rem .6rem;
+      border-radius:999px;
+      box-shadow:0 1px 2px rgba(0,0,0,.08);
+      pointer-events:none;
+    }
+  </style>
+</head>
+<body>
+<header class="container">
+  <div class="topbar">
+    <a class="back-link" href="../index.html">← Inicio</a>
+    <h1 style="margin:0;font-family:'Playfair Display',serif;">Flare</h1>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Barra de filtros/orden -->
+  <div class="toolbar">
+    <span class="badge">Flare</span>
+    <label>Talla:
+      <select id="f-size">
+        <option value="">Todas</option>
+        <option>34</option><option>36</option><option>38</option>
+        <option>40</option><option>42</option><option>44</option>
+      </select>
+    </label>
+    <label>Color:
+      <select id="f-color">
+        <option value="">Todos</option>
+        <option value="azul">Azul</option>
+        <option value="negro">Negro</option>
+        <option value="celeste">Celeste</option>
+        <option value="gris">Gris</option>
+        <option value="blanco">Blanco</option>
+         <option value="blanco">Gráfito</option>
+      </select>
+    </label>
+    <label>Orden:
+      <select id="f-sort">
+        <option value="name">Nombre</option>
+        <option value="priceAsc">Precio ↑</option>
+        <option value="priceDesc">Precio ↓</option>
+      </select>
+    </label>
+    <input id="f-q" type="search" placeholder="Buscar modelo...">
+  </div>
+
+  <!-- Grid de productos -->
+  <section id="grid" class="grid">
+<!-- CARD: Armenia -->
+    <article class="card product"
+      data-sku="12345806L" data-name="Armenia Flare"
+      data-color="gris" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="9">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/armenia2.jpg" alt="Armenia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/armenia3.jpg" alt="Armenia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/armenia4.jpg" alt="Armenia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/armenia5.jpg" alt="Armenia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/armenia6.jpg" alt="Armenia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/armenia7.jpg" alt="Armenia — frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>ARMENIA</h3>
+      <p class="muted">Flare • Tiro alto • Cargo</p>
+      <p class="price">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="armenia.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD: BOREAL (ejemplo con oferta) -->
+    <article class="card product"
+      data-sku="12345743L" data-name="Boreal"
+      data-color="balnco" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true" style="position:relative;">
+        <div class="offer-badge">OFERTA</div>
+        <div class="thumb-slide active"><img src="../img/flare/boreal1.jpg" alt="boreal — frente"></div>
+       <div class="thumb-slide active"><img src="../img/flare/boreal2.jpg" alt="boreal — frente"></div>
+       <div class="thumb-slide active"><img src="../img/flare/boreal3.jpg" alt="boreal — frente"></div>
+       <div class="thumb-slide active"><img src="../img/flare/boreal4.jpg" alt="boreal — frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>BOREAL</h3>
+      <p class="muted">Flare • Tiro alto</p>
+      <p class="price">
+        <span class="price-old">$23.990</span>
+        <span class="price-new">$17.990</span>
+      </p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href= "boreal.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD: Canada-->
+    <article class="card product"
+      data-sku="12345732L" data-name="Canada Flare"
+      data-color="azul" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="9">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/canada1.jpg" alt="canada — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/canada2.jpg" alt="canada — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/canada3.jpg" alt="canada — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/canada4.jpg" alt="canada — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/canada5.jpg" alt="canada — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/canada6.jpg" alt="canada — frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>CANADA</h3>
+      <p class="muted">Flare • Tiro alto</p>
+      <p class="price">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="canada.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD: Diana -->
+    <article class="card product"
+      data-sku="1234574L" data-name="Diana"
+      data-color="gris" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="6">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/diana1.jpg" alt="Diana — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/diana2.jpg" alt="Diana — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/diana3.jpg" alt="Diana — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/diana4.jpg" alt="Diana — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/diana5.jpg" alt="Diana — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/diana6.jpg" alt="Diana — frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>DIANA</h3>
+      <p class="muted">Flare • Tiro alto</p>
+      <p class="price">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="diana.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD: Escocia -->
+    <article class="card product"
+      data-sku="12345832L" data-name="Escocia Flare"
+      data-color="celeste" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/escocia1.jpg" alt="escocia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/escocia2.jpg" alt="escocia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/escocia3.jpg" alt="escocia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/escocia4.jpg" alt="escocia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/escocia5.jpg" alt="escocia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/escocia6.jpg" alt="escocia — frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>ESCOCIA</h3>
+      <p class="muted">Flare • Tiro medio bajo</p>
+      <p class="price">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="escocia.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD: Habana -->
+    <article class="card product"
+      data-sku="12345811L" data-name="Habana"
+      data-color="gráfito" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/habanablack1.jpg" alt="Habana — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/habanablack2.jpg" alt="Habana — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/habanablack3.jpg" alt="Habana — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/habanablack4.jpg" alt="Habana — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/habanablack5.jpg" alt="Habana — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/habanablack6.jpg" alt="Habana — frente"></div> 
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>HABANA</h3>
+      <p class="muted">Flare • Tiro alto • Pretina ancha</p>
+      <p class="price">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="habana.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD: Italia (ejemplo sin oferta) -->
+    <article class="card product"
+      data-sku="12345836L" data-name="Italia"
+      data-color="gráfito" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/italia1.jpg" alt="italia — frente"></div>
+         <div class="thumb-slide active"><img src="../img/flare/italia2.jpg" alt="italia — frente"></div>
+          <div class="thumb-slide active"><img src="../img/flare/italia3.jpg" alt="italia — frente"></div>
+           <div class="thumb-slide active"><img src="../img/flare/italia4.jpg" alt="italia — frente"></div>
+            <div class="thumb-slide active"><img src="../img/flare/italia5.jpg" alt="italia — frente"></div>
+        
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>ITALIA</h3>
+      <p class="muted">Flare • Tiro alto</p>
+      <p class="price">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="italia.html">Ver detalles</a>
+      </div>
+    </article>
+
+     <!-- CARD: Italia trenzado(ejemplo sin oferta) -->
+    <article class="card product"
+      data-sku="12345836T" data-name="Italia trenzado"
+      data-color="gráfito" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/italiatrenzado1.jpg" alt="italia — frente"></div>
+         <div class="thumb-slide active"><img src="../img/flare/italiatrenzado2.jpg" alt="italia — frente"></div>
+          <div class="thumb-slide active"><img src="../img/flare/italiatrenzado3.jpg" alt="italia — frente"></div>
+           <div class="thumb-slide active"><img src="../img/flare/italiatrenzado4.jpg" alt="italia — frente"></div>
+            <div class="thumb-slide active"><img src="../img/flare/italiatrenzado5.jpg" alt="italia — frente"></div>
+             <div class="thumb-slide active"><img src="../img/flare/italiatrenzado6.jpg" alt="italia — frente"></div>
+              <div class="thumb-slide active"><img src="../img/flare/italiatrenzado7.jpg" alt="italia — frente"></div>
+        
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>ITALIA TRENZADO</h3>
+      <p class="muted">Flare • Tiro alto • Trenzado</p>
+      <p class="price">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="italiatrenzado.html">Ver detalles</a>
+      </div>
+    </article>
+
+   <!-- CARD: Juarez(ejemplo sin oferta) -->
+    <article class="card product"
+      data-sku="12345824L" data-name="Juarez"
+      data-color="gráfito" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/juarez1.jpg" alt="juarez — frente"></div>
+         <div class="thumb-slide active"><img src="../img/flare/juarez2.jpg" alt="juarez — frente"></div>
+         <div class="thumb-slide active"><img src="../img/flare/juarez3.jpg" alt="juarez — frente"></div>
+         <div class="thumb-slide active"><img src="../img/flare/juarez4.jpg" alt="juarez — frente"></div>
+         <div class="thumb-slide active"><img src="../img/flare/juarez5.jpg" alt="juarez — frente"></div>
+         <div class="thumb-slide active"><img src="../img/flare/juarez6.jpg" alt="juarez — frente"></div>
+        
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>JUAREZ</h3>
+      <p class="muted">Flare • Tiro medio bajo </p>
+      <p class="gráfito">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="juarez.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD: KAZAN(ejemplo sin oferta) -->
+    <article class="card product"
+      data-sku="12345823L" data-name="Kazan"
+      data-color="celeste" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/kazan1.jpg" alt="kazan — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/kazan2.jpg" alt="kazan — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/kazan3.jpg" alt="kazan — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/kazan4.jpg" alt="kazan — frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/kazan5.jpg" alt="kazan — frente"></div>
+    
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>KAZAN</h3>
+      <p class="muted">Flare • Tiro alto </p>
+      <p class="gráfito">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="kazan.html">Ver detalles</a>
+      </div>
+    </article>
+
+       <!-- CARD: MÉXICO BLACK(ejemplo sin oferta) -->
+    <article class="card product"
+      data-sku="12345799L" data-name="Mexico black"
+      data-color="negro" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/mexicoblack1.jpg" alt="mexico black— frente"></div>
+         <div class="thumb-slide active"><img src="../img/flare/mexicoblack2.jpg" alt="mexico black— frente"></div>
+          <div class="thumb-slide active"><img src="../img/flare/mexicoblack3.jpg" alt="mexico black— frente"></div>
+           <div class="thumb-slide active"><img src="../img/flare/mexicoblack4.jpg" alt="mexico black— frente"></div>
+       
+    
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>MEXICO BLACK</h3>
+      <p class="muted">Flare • Tiro alto • Cargo </p>
+      <p class="negro">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="mexicoblack.html">Ver detalles</a>
+      </div>
+    </article>
+
+       <!-- CARD: SUECIA(ejemplo sin oferta) -->
+    <article class="card product"
+      data-sku="12345700L" data-name="Suecia"
+      data-color="negro" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/suecia1.jpg" alt="suecia frente"></div>
+         <div class="thumb-slide active"><img src="../img/flare/suecia2.jpg" alt="suecia frente"></div>
+          <div class="thumb-slide active"><img src="../img/flare/suecia3.jpg" alt="suecia frente"></div> 
+    
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>SUECIA</h3>
+      <p class="muted">Flare • Tiro alto </p>
+      <p class="negro">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="suecia.html">Ver detalles</a>
+      </div>
+    </article>
+
+      <!-- CARD: TAHITI (ejemplo sin oferta) -->
+    <article class="card product"
+      data-sku="12345812L" data-name="Tahiti"
+      data-color="celeste" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/tahiti1.jpg" alt="tahiti frente"></div>
+         <div class="thumb-slide active"><img src="../img/flare/tahiti2.jpg" alt="tahiti frente"></div>
+          <div class="thumb-slide active"><img src="../img/flare/tahiti3.jpg" alt="tahiti frente"></div>
+           <div class="thumb-slide active"><img src="../img/flare/tahiti4.jpg" alt="tahiti frente"></div>
+            <div class="thumb-slide active"><img src="../img/flare/tahiti5.jpg" alt="tahiti frente"></div>
+             <div class="thumb-slide active"><img src="../img/flare/tahiti6.jpg" alt="tahiti frente"></div> 
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>TAHITI</h3>
+      <p class="muted">Flare • Tiro alto • Pretina ancha </p>
+      <p class="celeste">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="tahiti.html">Ver detalles</a>
+      </div>
+    </article>
+
+
+      <!-- CARD: Turquia (ejemplo sin oferta) -->
+    <article class="card product"
+      data-sku="12345825L" data-name="Turquía"
+      data-color="gris" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/turquia1.jpg" alt="Turquia frente"></div>
+         <div class="thumb-slide active"><img src="../img/flare/turquia2.jpg" alt="Turquia frente"></div>
+         <div class="thumb-slide active"><img src="../img/flare/turquia3.jpg" alt="Turquia frente"></div>
+         <div class="thumb-slide active"><img src="../img/flare/turquia4.jpg" alt="Turquia frente"></div>
+         <div class="thumb-slide active"><img src="../img/flare/turquia5.jpg" alt="Turquia frente"></div> 
+        <div class="thumb-dots"></div>
+</div>
+    <h3>TURQUIA</h3>
+      <p class="muted">Flare • Tiro alto </p>
+      <p class="gris">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="turquia.html">Ver detalles</a>
+      </div>
+    </article>
+
+
+   <!-- CARD: Venecia (ejemplo sin oferta) -->
+    <article class="card product"
+      data-sku="12345827L" data-name="Venecia"
+      data-color="negro" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/venecia1.jpg" alt="venecia frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/venecia2.jpg" alt="venecia frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/venecia3.jpg" alt="venecia frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/venecia4.jpg" alt="venecia frente"></div>
+        <div class="thumb-dots"></div>
+</div>
+    <h3>VENECIA</h3>
+      <p class="muted">Flare • Tiro alto • Trenzado</p>
+      <p class="negro">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="venecia.html">Ver detalles</a>
+      </div>
+    </article>
+
+      <!-- CARD: York (ejemplo sin oferta) -->
+    <article class="card product"
+      data-sku="12345821L" data-name="York"
+      data-color="azul" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/flare/york1.jpg" alt="york frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/york2.jpg" alt="york frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/york3.jpg" alt="york frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/york4.jpg" alt="york frente"></div>
+        <div class="thumb-slide active"><img src="../img/flare/york5.jpg" alt="york frente"></div>
+        <div class="thumb-dots"></div>
+</div>
+    <h3>YORK</h3>
+      <p class="muted">Flare • Tiro alto • Cargo </p>
+      <p class="azul">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="york.html">Ver detalles</a>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer class="container">
+  <p>© <span id="year"></span> BLU Denim*</p>
+</footer>
+
+<!-- JS global del sitio -->
+<script src="../main.js"></script>
+<script>
+  // ==== Mini-sliders automáticos en las cards ====
+  (function(){
+    document.querySelectorAll('.thumb-slider').forEach((wrap)=>{
+      const slides = wrap.querySelectorAll('.thumb-slide');
+      const dotsC  = wrap.querySelector('.thumb-dots');
+      let i = 0; const dots = [];
+
+      function render(){
+        slides.forEach((s,idx)=> s.classList.toggle('active', idx===i));
+        dots.forEach((d,idx)=> d.classList.toggle('active', idx===i));
+      }
+      function next(){ i=(i+1)%slides.length; render(); }
+
+      slides.forEach((_, idx)=>{
+        const b = document.createElement('button');
+        b.addEventListener('click', ()=>{ i=idx; render(); restart(); });
+        dotsC.appendChild(b); dots.push(b);
+      });
+
+      let tt=null; function start(){ tt=setInterval(next, 3000); }
+      function stop(){ if(tt) clearInterval(tt); }
+      function restart(){ stop(); start(); }
+
+      wrap.addEventListener('mouseenter', stop);
+      wrap.addEventListener('mouseleave', start);
+      render(); start();
+    });
+  })();
+
+  // ====== Mostrar "¡Bajo stock!" según data-stock ======
+  (function(){
+    const UMBRAL = 5; // muestra el badge si el stock es <= 5
+    document.querySelectorAll('.product').forEach(card=>{
+      const stock = parseInt(card.dataset.stock || '999', 10);
+      if (stock <= UMBRAL) {
+        const slider = card.querySelector('.thumb-slider');
+        if (slider && !slider.querySelector('.stock-badge')) {
+          const badge = document.createElement('div');
+          badge.className = 'stock-badge';
+          badge.textContent = '¡Bajo stock!';
+          slider.appendChild(badge);
+        }
+      }
+    });
+  })();
+
+  // ==== Filtros y orden ====
+  (function(){
+    const grid  = document.getElementById('grid');
+    const fSize = document.getElementById('f-size');
+    const fColor= document.getElementById('f-color');
+    const fSort = document.getElementById('f-sort');
+    const fQ    = document.getElementById('f-q');
+
+    function apply(){
+      const q = (fQ.value||'').trim().toLowerCase();
+      const size = fSize.value;
+      const color= fColor.value;
+
+      const items = [...grid.querySelectorAll('.product')];
+      items.forEach(card=>{
+        const name  = (card.dataset.name||'').toLowerCase();
+        const sizes = (card.dataset.sizes||'').split(',');
+        const cc    = (card.dataset.color||'').toLowerCase();
+        let ok = true;
+        if (q && !name.includes(q)) ok = false;
+        if (size && !sizes.includes(size)) ok = false;
+        if (color && cc !== color) ok = false;
+        card.style.display = ok ? '' : 'none';
+      });
+
+      const visibles = items.filter(c=>c.style.display!=='none');
+      visibles.sort((a,b)=>{
+        if (fSort.value==='priceAsc')  return (+a.dataset.price)-(+b.dataset.price);
+        if (fSort.value==='priceDesc') return (+b.dataset.price)-(+a.dataset.price);
+        return (a.dataset.name||'').localeCompare(b.dataset.name||'');
+      }).forEach(el=>grid.appendChild(el));
+    }
+
+    [fSize,fColor,fSort,fQ].forEach(el=>el.addEventListener('input', apply));
+    apply();
+  })();
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

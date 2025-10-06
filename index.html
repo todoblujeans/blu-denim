@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BLU Denim* — Jeans de mujer</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Solo estilos mínimos para los pies de foto del slider */
+    .slider .caption {
+      text-align: center;
+      font-size: 0.95rem;
+      margin-top: .4rem;
+      line-height: 1.2;
+    }
+    .slider .caption .name {
+      display: block;
+      font-weight: 700;
+    }
+    .slider .caption .category {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: .8rem;
+      color: #555;
+      background: #f2f2f2;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    /* enlaces clickeables en el caption (heredan color) */
+    .slider .caption a { color: inherit; text-decoration: none; }
+    .slider .caption a:hover { text-decoration: underline; }
+
+    /* ===== SLIDER CYBER DAY (nuevo) ===== */
+    .promo-slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      margin: 1rem 0 2rem 0;
+      width: 100%;
+      aspect-ratio: 16/7; /* ajusta la altura del banner */
+      background: #000; /* fallback mientras carga imagen */
+    }
+    .promo-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .promo-slide.active { opacity: 1; }
+    .promo-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .promo-content {
+      position: absolute;
+      bottom: 12%;
+      left: 8%;
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+      max-width: 80%;
+    }
+    .promo-content h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      margin: 0 0 .4rem 0;
+    }
+    .promo-content p { margin: 0 0 1rem 0; font-size: clamp(0.95rem, 2vw, 1.1rem); }
+    .promo-content .btn {
+      background: #ff2f6e;
+      color: #fff;
+      padding: .6rem 1.1rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .promo-content .btn:hover { background: #ff4f88; }
+    .promo-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+    .promo-dots button {
+      width: 9px; height: 9px; border-radius: 50%;
+      border: none; cursor: pointer;
+      background: rgba(255,255,255,.6);
+    }
+    .promo-dots button.active { background: #ff2f6e; }
+  </style>
+</head>
+<body>
+  <header class="container" id="top">
+    <div class="logo-header">
+      <img src="img/asterisco sin fondo.png" alt="BLU Denim logo" class="logo">
+      <h1>BLU Denim</h1>
+    </div>
+
+    <nav class="topnav">
+      <a href="#categorias">Categorías</a>
+      <a href="#mas-vendidos">Más vendidos</a>
+      <a href="#encuentranos">Encuéntranos</a>
+      <a href="#contacto">Contáctanos</a>
+      <a href="#ventas-por-mayor">Ventas por mayor</a>
+      <a href="#redes"><i class="fa-brands fa-instagram"></i><i class="fa-brands fa-tiktok"></i> Redes sociales</a>
+      <a href="#sobre">Sobre nosotros</a>
+
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- 🔹 SLIDER CYBER DAY (nuevo, antes de Categorías) -->
+    <section class="promo-slider" id="cyberSlider">
+      <div class="promo-slide active">
+        <img src="img/bannercyber.png" alt="Cyber Day - Descuentos exclusivos" width="1600" height="700">
+        <div class="promo-content">
+          <h2></h2>
+          <p>Descuentos especiales en jeans seleccionados</p>
+          <a href="./ofertas/index.html" class="btn">Ver productos</a>
+        </div>
+      </div>
+
+      <div class="promo-dots" id="cyberDots"></div>
+    </section>
+
+    <!-- 🔹 Categorías -->
+    <section id="categorias">
+      <h2>Categorías de Jeans</h2>
+      <div class="grid">
+        <a class="btn" href="./ofertas/index.html">OFERTAS</a>
+        <a class="btn" href="./skinny/index.html">Skinny</a>
+        <a class="btn" href="./skinny-trenzados/index.html">Trenzados</a>
+        <a class="btn" href="./Cargos/index.html">Cargos</a>
+        <a class="btn" href="./skinny-rotos/index.html">Rotos</a>
+        <a class="btn" href="./flare/index.html">Flare</a>
+        <a class="btn" href="./falda-short/index.html">Faldas y Shorts</a>
+        <a class="btn" href="./wide-leg/index.html">Wide Leg</a>
+        <a class="btn" href="./chaquetas/index.html">Chaquetas y polerones </a>
+      </div>
+    </section>
+
+    <!-- 🔹 Más vendidos (Slider con nombre + categoría + links) -->
+    <section id="mas-vendidos" class="slider">
+      <h2>Más vendidos</h2>
+      <div class="slider-container" id="slider">
+        <button class="nav prev" aria-label="Imagen anterior" id="prevBtn">◀</button>
+
+        <div class="slide active">
+          <a href="skinny/novo.html" target="_blank" rel="noopener">
+            <img src="img/novo1.jpg" alt="Novo" width="900" height="1200">
+          </a>
+          <div class="caption">
+            <a class="name" href="skinny/novo.html" target="_blank" rel="noopener">NOVO</a>
+            <a class="category" href="skinny/index.html">Skinny</a>
+          </div>
+        </div>
+
+        <div class="slide">
+          <a href="skinny/denver.html" target="_blank" rel="noopener">
+            <img src="img/skinny/denver1.jpg" alt="Denver">
+          </a>
+          <div class="caption">
+            <a class="name" href="skinny/denver.html" target="_blank" rel="noopener">DENVER</a>
+            <a class="category" href="skinny/index.html">Skinny</a>
+          </div>
+        </div>
+
+        <div class="slide">
+          <a href="skinny/texas.html" target="_blank" rel="noopener">
+            <img src="img/skinny/texas1.jpg" alt="Texas">
+          </a>
+          <div class="caption">
+            <a class="name" href="skinny/texas.html" target="_blank" rel="noopener">TEXAS</a>
+            <a class="category" href="skinny/index.html">Skinny</a>
+          </div>
+        </div>
+
+        <div class="slide">
+          <a href="skinny-rotos/denverroto.html" target="_blank" rel="noopener">
+            <img src="img/skinny-rotos/denverroto1.jpg" alt="Denver Roto">
+          </a>
+          <div class="caption">
+            <a class="name" href="skinny-rotos/denverroto.html" target="_blank" rel="noopener">DENVER ROTO</a>
+            <a class="category" href="skinny-rotos/index.html">Rotos</a>
+          </div>
+        </div>
+
+        <div class="slide">
+          <a href="skinny-rotos/romagris.html" target="_blank" rel="noopener">
+            <img src="img/skinny-rotos/romagrisroto1.jpg" alt="Roma Gris Roto">
+          </a>
+          <div class="caption">
+            <a class="name" href="skinny-rotos/romagris.html" target="_blank" rel="noopener">ROMA GRIS ROTO</a>
+            <a class="category" href="skinny-rotos/index.html">Rotos</a>
+          </div>
+        </div>
+
+        <div class="slide">
+          <a href="skinny-rotos/arubaroto.html" target="_blank" rel="noopener">
+            <img src="img/skinny-rotos/arubaroto1.jpg" alt="Aruba Roto">
+          </a>
+          <div class="caption">
+            <a class="name" href="skinny-rotos/arubaroto.html" target="_blank" rel="noopener">ARUBA ROTO</a>
+            <a class="category" href="skinny-rotos/index.html">Rotos</a>
+          </div>
+        </div>
+
+        <div class="slide">
+          <a href="flare/diana.html" target="_blank" rel="noopener">
+            <img src="img/flare/diana1.jpg" alt="Diana">
+          </a>
+          <div class="caption">
+            <a class="name" href="flare/diana.html" target="_blank" rel="noopener">DIANA</a>
+            <a class="category" href="flare/index.html">Flare</a>
+          </div>
+        </div>
+
+        <div class="slide">
+          <a href="flare/kazan.html" target="_blank" rel="noopener">
+            <img src="img/flare/kazan1.jpg" alt="Kazan">
+          </a>
+          <div class="caption">
+            <a class="name" href="flare/kazan.html" target="_blank" rel="noopener">KAZAN</a>
+            <a class="category" href="flare/index.html">Flare</a>
+          </div>
+        </div>
+
+        <div class="slide">
+          <a href="flare/suecia.html" target="_blank" rel="noopener">
+            <img src="img/flare/suecia1.jpg" alt="Suecia">
+          </a>
+          <div class="caption">
+            <a class="name" href="flare/suecia.html" target="_blank" rel="noopener">SUECIA</a>
+            <a class="category" href="flare/index.html">Flare</a>
+          </div>
+        </div>
+
+        <div class="slide">
+          <a href="flare/canada.html" target="_blank" rel="noopener">
+            <img src="img/flare/canada1.jpg" alt="Canadá">
+          </a>
+          <div class="caption">
+            <a class="name" href="flare/canada.html" target="_blank" rel="noopener">CANADÁ</a>
+            <a class="category" href="flare/index.html">Flare</a>
+          </div>
+        </div>
+
+        <div class="slide">
+          <a href="Cargos/salta.html" target="_blank" rel="noopener">
+            <img src="img/cargos/salta1.jpg" alt="Salta">
+          </a>
+          <div class="caption">
+            <a class="name" href="Cargos/salta.html" target="_blank" rel="noopener">SALTA</a>
+            <a class="category" href="Cargos/index.html">Cargos</a>
+          </div>
+        </div>
+
+        <div class="slide">
+          <a href="flare/mexicoblack.html" target="_blank" rel="noopener">
+            <img src="img/flare/mexicoblack1.jpg" alt="Mexico Black">
+          </a>
+          <div class="caption">
+            <a class="name" href="flare/mexicoblack.html" target="_blank" rel="noopener">MÉXICO BLACK</a>
+            <a class="category" href="flare/index.html">Flare</a>
+          </div>
+        </div>
+
+        <button class="nav next" aria-label="Imagen siguiente" id="nextBtn">▶</button>
+        <div class="dots" id="dots"></div>
+      </div>
+    </section>
+
+    <!-- 🔹 Encuéntranos -->
+    <section id="encuentranos">
+      <h2>Encuéntranos</h2>
+      <p>📍 <strong>Dirección:</strong> Av. Santa Filomena 420, Local 284, Barrio Patronato, Recoleta</p>
+      <iframe
+        src="https://www.google.com/maps?q=Santa%20Filomena%20420,%20Recoleta,%20Chile&z=16&output=embed"
+        width="100%" height="300" style="border:0; border-radius:8px;" allowfullscreen loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <!-- 🔹 Contáctanos -->
+    <section id="contacto">
+      <h2>Contáctanos</h2>
+      <p>📞 <strong>Teléfonos:</strong> +56 9 6919 6225 · +56 9 8924 4846</p>
+      <p>📧 <strong>Email:</strong> <a href="mailto:todoblujeans@gmail.com">todoblujeans@gmail.com</a></p>
+      <div class="grid">
+        <a class="btn" href="https://wa.me/56969196225" target="_blank" rel="noopener">WhatsApp +56 9 6919 6225</a>
+        <a class="btn" href="https://wa.me/56989244846" target="_blank" rel="noopener">WhatsApp +56 9 8924 4846</a>
+        <a class="btn" href="mailto:todoblujeans@gmail.com">Enviar email</a>
+      </div>
+    </section>
+
+    <!-- 🔹 Ventas por mayor -->
+    <section id="ventas-por-mayor">
+      <h2>Ventas por mayor</h2>
+      <p><strong>VENTAS POR MAYOR DESDE 6 UNIDADES TALLAS SURTIDAS</strong></p>
+      <p>Si deseas más información sobre venta por mayor o ver nuestro catálogo mayorista, háblanos a los siguientes números:</p>
+      <p>
+        <a class="btn" href="https://wa.me/56969196225" target="_blank" rel="noopener">WhatsApp +56 9 6919 6225</a>
+        <a class="btn" href="https://wa.me/56989244846" target="_blank" rel="noopener">WhatsApp +56 9 8924 4846</a>
+      </p>
+
+      <!-- 🔗 Catálogo mayorista -->
+      <a class="btn outline" href="https://www.flipsnack.com/CF7BCBC9E8C/blu-mayorista-octubre" target="_blank" rel="noopener">Ver catálogo mayorista</a>
+    </section>
+
+    <!-- 🔹 Redes sociales -->
+    <section id="redes">
+      <h2>Redes sociales</h2>
+      <p>📷 <strong>Instagram:</strong>
+        <a href="https://www.instagram.com/blu_.jeans" target="_blank" rel="noopener">@blu_.jeans</a>
+      </p>
+      <p>🎵 <strong>TikTok:</strong>
+        <a href="https://www.tiktok.com/@blu.jeans0" target="_blank" rel="noopener">@blu.jeans0</a>
+      </p>
+      <div class="grid">
+        <a class="btn" href="https://www.instagram.com/blu_.jeans" target="_blank" rel="noopener">Ir a Instagram</a>
+        <a class="btn" href="https://www.tiktok.com/@blu.jeans0" target="_blank" rel="noopener">Ir a TikTok</a>
+      </div>
+    </section>
+
+    <!-- 🔹 Sobre nosotros -->
+    <section id="sobre">
+      <h2>Sobre Nosotros</h2>
+      <p>
+        En <strong>BLU Denim*</strong> somos una marca chilena dedicada a diseñar y confeccionar
+        jeans para mujer con un excelente calce, destacando por ser súper elasticados, 
+        con efecto push-up y tiro alto, ideales para realzar la figura y brindar comodidad en el día a día.
+      </p>
+      <p>
+        Nos especializamos en ventas al por mayor y al detalle, ofreciendo productos de calidad pensados para 
+        distintos estilos y ocasiones. Nuestro compromiso es mantenernos siempre a la vanguardia de las 
+        tendencias de la moda, entregando diseños modernos, versátiles y accesibles.
+      </p>
+      <p>
+        Creemos que cada mujer merece sentirse cómoda, segura y con estilo, por eso trabajamos 
+        constantemente en nuevas colecciones que combinan moda, innovación y calidad. 💙
+      </p>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>© <span id="year"></span> BLU Denim*</p>
+  </footer>
+
+  <button id="ir-arriba" title="Volver arriba">
+    <span class="material-icons">keyboard_arrow_up</span>
+  </button>
+
+  <!-- Script del slider Cyber Day (nuevo, independiente de main.js) -->
+  <script>
+    (function(){
+      const slides = document.querySelectorAll('#cyberSlider .promo-slide');
+      const dotsC = document.getElementById('cyberDots');
+      if (!slides.length || !dotsC) return;
+
+      let idx = 0, t = null;
+      const dots = [];
+
+      function render(){
+        slides.forEach((s,i)=> s.classList.toggle('active', i===idx));
+        dots.forEach((d,i)=> d.classList.toggle('active', i===idx));
+      }
+      function next(){ idx = (idx + 1) % slides.length; render(); }
+      function start(){ t = setInterval(next, 5000); }
+      function stop(){ if (t) clearInterval(t); }
+
+      // Crear dots
+      slides.forEach((_, i)=>{
+        const b = document.createElement('button');
+        if (i===0) b.classList.add('active');
+        b.addEventListener('click', ()=>{ idx=i; render(); stop(); start(); });
+        dotsC.appendChild(b);
+        dots.push(b);
+      });
+
+      // Iniciar
+      render(); start();
+
+      // (Opcional) pausa al pasar el mouse
+      const wrapper = document.getElementById('cyberSlider');
+      wrapper.addEventListener('mouseenter', stop);
+      wrapper.addEventListener('mouseleave', start);
+    })();
+  </script>
+
+  <script src="main.js"></script>
+</body>
+</html>
+

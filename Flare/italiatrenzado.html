@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BLU Denim — Italia Trenzado (Flare)</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+
+  <style>
+    .topbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .back-link { text-decoration:none; color:#666; font-weight:600; }
+    .back-link:hover { text-decoration:underline; }
+
+    .product-layout { display:grid; grid-template-columns:1.2fr 1fr; gap:1.25rem; align-items:start; }
+    @media (max-width: 900px) { .product-layout { grid-template-columns:1fr; } }
+
+    .product-gallery .slider-container { max-width: 100%; border-radius: 12px; position:relative; }
+    .product-gallery .slide { display:none; }
+    .product-gallery .slide.active { display:block; }
+    .product-gallery .slide img { width:100%; height:auto; object-fit:cover; display:block; }
+    .product-actions { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1rem; }
+
+    .nav { position:absolute; top:50%; transform:translateY(-50%); background:#00000088; color:#fff; border:none; padding:.4rem .5rem; border-radius:8px; cursor:pointer; }
+    .nav.prev { left:8px; } .nav.next { right:8px; }
+    .dots { display:flex; gap:6px; justify-content:center; margin-top:.5rem; }
+    .dots button { width:8px; height:8px; border-radius:50%; border:none; background:#ddd; }
+    .dots button.active { background:#333; }
+
+    /* 🔹 Modelos similares */
+    .related .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+      place-items: center;
+    }
+    .related .card {
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: .75rem;
+      text-align: center;
+      max-width: 220px;
+    }
+    .related .thumb-slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      width: 100%;
+      aspect-ratio: 2/3;
+      max-height: 260px;
+      background:#f7f7f7;
+      margin-bottom: .5rem;
+    }
+    .related .thumb-slide { display:none; width:100%; height:100%; }
+    .related .thumb-slide.active { display:block; }
+    .related .thumb-slide img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:8px;
+    }
+    .related .thumb-dots {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 4px;
+    }
+    .related .thumb-dots button {
+      width:5px; height:5px;
+      border-radius:50%;
+      border:none;
+      background:#fff;
+      opacity:.5
+    }
+    .related .thumb-dots button.active { opacity:1; }
+
+    .stock-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ff4081; /* rosado fuerte */
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 999px;
+  z-index: 2;
+}
+.stock-alert {
+  color: #c2185b; /* rosado oscuro */
+  font-weight: 400;
+  margin: 0.5rem 0 1rem;
+}
+
+.stock-alert strong {
+  font-weight: 700;
+}
+.stock-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ff4081; /* rosado fuerte */
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 999px;
+  z-index: 2;
+}
+
+
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="topbar">
+      <a class="back-link" href="./index.html">← Flare</a>
+      <h1 style="margin:0; font-family:'Playfair Display',serif;">Italia Trenzado</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="product-layout">
+      <!-- Galería grande -->
+      <div class="product-gallery">
+        <div class="slider-container" id="slider">
+          <button class="nav prev" aria-label="Imagen anterior" id="prevBtn">◀</button>
+
+
+          <div class="slide active"><img src="../img/flare/italiatrenzado1.jpg" alt="italia trenzado — frente"></div>
+          <div class="slide active"><img src="../img/flare/italiatrenzado2.jpg" alt="italia trenzado — frente"></div>
+          <div class="slide active"><img src="../img/flare/italiatrenzado3.jpg" alt="italia trenzado — frente"></div>
+          <div class="slide active"><img src="../img/flare/italiatrenzado4.jpg" alt="italia trenzado — frente"></div>
+          <div class="slide active"><img src="../img/flare/italiatrenzado5.jpg" alt="italia trenzado — frente"></div>
+          <div class="slide active"><img src="../img/flare/italiatrenzado6.jpg" alt="italia trenzado — frente"></div>
+          <div class="slide active"><img src="../img/flare/italiatrenzado7.jpg" alt="italia trenzado — frente"></div>
+         
+
+          <button class="nav next" aria-label="Imagen siguiente" id="nextBtn">▶</button>
+          <div class="dots" id="dots"></div>
+        </div>
+      </div>
+
+      <!-- Info y compra -->
+      <section>
+        <h2>Descripción</h2>
+        <p class="muted">
+        Jeans de color gráfito, modelo flare de un botón con aplicación de trenzado en los costados. 
+        Hecho con hilo color negro y aplicaciones de color plata envejecida. Bolsillos traseros simples.
+
+        <!-- Precio en oferta + tallas + stock -->
+        <p class="price" id="price-ice"
+           data-detalle="23990"
+           data-sizes="34,36,38,40,42,44"
+           data-stock="10">
+          <p class="price">$23.990</p>
+        </p>
+
+        <!-- Botones -->
+        <div class="product-actions">
+          <a class="btn" id="buy-ice" href="#" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+          <a class="btn outline" href="./index.html">Volver a Flare</a>
+        </div>
+
+        <h3 style="margin-top:1.25rem;">Detalles técnicos</h3>
+        <ul>
+          <li>Flare • Un botón • Trenzado </li>
+          <li>Tela elasticada</li>
+          <li>Tallas: 34 al 44</li>
+          <li><strong>TALLAS REALES</strong></li>
+          <li>Color: Gris </li>
+         <p class="muted">SKU: 12345836TL</p>
+        </ul>
+      </section>
+    </section>
+
+    <!-- 🔹 Modelo similar -->
+    <section class="related">
+      <h2>Modelo similar</h2>
+      <div class="grid">
+
+          <!-- Similar: Italia  -->
+        <article class="card product"
+          data-sku="12345836L" data-name="Italia"
+          data-detalle="23990" data-sizes="34,36,38,40,42,44"
+          data-stock="10">
+          <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+            <div class="thumb-slide active"><img src="../img/flare/italia1.jpg" alt="italia— frente"></div>
+            <div class="thumb-slide active"><img src="../img/flare/italia2.jpg" alt="italia— frente"></div>
+            <div class="thumb-slide active"><img src="../img/flare/italia3.jpg" alt="italia— frente"></div>
+            <div class="thumb-slide active"><img src="../img/flare/italia4.jpg" alt="italia— frente"></div>
+            <div class="thumb-slide active"><img src="../img/flare/italia5.jpg" alt="italia— frente"></div>
+        
+            <div class="thumb-dots"></div>
+          </div>
+          <h3>ITALIA</h3>
+          <p class="muted">Flare • Tiro alto </p>
+          <p class="price">
+           <p class="price">$23.990</p>
+          </p>
+          <div class="product-actions">
+            <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+            <a class="btn outline" href="../Flare/italia.html">Ver detalles</a>
+          </div>
+        </article>    
+
+        <!-- Similar: Habana -->
+        <article class="card product"
+          data-sku="12345811L" data-name="Habana"
+          data-detalle="23990" data-sizes="34,36,38,40,42,44"
+          data-stock="1">
+          <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+            <div class="thumb-slide active"><img src="../img/flare/habanablack1.jpg" alt="habana— frente"></div>
+            <div class="thumb-slide active"><img src="../img/flare/habanablack2.jpg" alt="habana— frente"></div>
+            <div class="thumb-slide active"><img src="../img/flare/habanablack3.jpg" alt="habana— frente"></div>
+            <div class="thumb-slide active"><img src="../img/flare/habanablack4.jpg" alt="habana— frente"></div>
+            <div class="thumb-slide active"><img src="../img/flare/habanablack5.jpg" alt="habana— frente"></div>
+            <div class="thumb-slide active"><img src="../img/flare/habanablack6.jpg" alt="habana— frente"></div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h3>HABANA</h3>
+          <p class="muted">Flare • Tiro alto • </p>
+          <p class="price">
+           <p class="price">$23.990</p>
+          </p>
+          <div class="product-actions">
+            <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+            <a class="btn outline" href="../Flare/habaan.html">Ver detalles</a>
+          </div>
+        </article>
+
+
+        
+    </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>© <span id="year"></span> BLU Denim*</p>
+  </footer>
+
+  <script src="../main.js"></script>
+  <script>
+    // Slider grande de la ficha ICE
+    (function(){
+      const sc = document.getElementById('slider');
+      if (!sc) return;
+      const slides = sc.querySelectorAll('.slide');
+      const prev = document.getElementById('prevBtn');
+      const next = document.getElementById('nextBtn');
+      const dotsC = document.getElementById('dots');
+      let idx = 0; const dots = [];
+      slides.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.addEventListener('click', ()=>{ idx = i; render(); restart(); });
+        dotsC.appendChild(b); dots.push(b);
+      });
+      function render(){
+        slides.forEach((s,i)=> s.classList.toggle('active', i===idx));
+        dots.forEach((d,i)=> d.classList.toggle('active', i===idx));
+      }
+      function nextSlide(){ idx=(idx+1)%slides.length; render(); }
+      function prevSlide(){ idx=(idx-1+slides.length)%slides.length; render(); }
+      let t=null; function start(){ t=setInterval(nextSlide, 4000);} function stop(){ if(t)clearInterval(t); }
+      if (prev) prev.addEventListener('click', ()=>{ stop(); prevSlide(); start(); });
+      if (next) next.addEventListener('click', ()=>{ stop(); nextSlide(); start(); });
+      sc.addEventListener('mouseenter', stop); sc.addEventListener('mouseleave', start);
+      render(); start();
+    })();
+
+    // Mini sliders auto en tarjetas similares
+    (function(){
+      document.querySelectorAll('.thumb-slider').forEach((wrap)=>{
+        const slides = wrap.querySelectorAll('.thumb-slide');
+        const dotsC = wrap.querySelector('.thumb-dots');
+        let i = 0; const dots=[];
+        slides.forEach((_, idx)=>{
+          const b=document.createElement('button');
+          b.addEventListener('click', ()=>{ i=idx; render(); restart(); });
+          dotsC.appendChild(b); dots.push(b);
+        });
+        function render(){
+          slides.forEach((s,idx)=> s.classList.toggle('active', idx===i));
+          dots.forEach((d,idx)=> d.classList.toggle('active', idx===i));
+        }
+        function next(){ i=(i+1)%slides.length; render(); }
+        let tt=null; function start(){ tt=setInterval(next, 3000);} function stop(){ if(tt) clearInterval(tt); }
+        wrap.addEventListener('mouseenter', stop);
+        wrap.addEventListener('mouseleave', start);
+        render(); start();
+      });
+    })();
+
+    // Enlace de compra principal (usa helpers de main.js)
+    document.addEventListener('DOMContentLoaded', () => {
+      comprarDesdeFicha('#buy-ice', '#price-ice', 'Ice', '12345718R');
+    });
+
+    // Año footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

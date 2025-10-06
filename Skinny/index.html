@@ -1,0 +1,1527 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BLU Denim — Jeans Skinny</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+
+    <style>
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.5rem;
+      }
+      .back-link {
+        text-decoration: none;
+        color: #666;
+        font-weight: 600;
+      }
+      .back-link:hover {
+        text-decoration: underline;
+      }
+      .page-title {
+        margin: 0;
+        font-family: "Playfair Display", serif;
+      }
+      .thumb-slider {
+        position: relative;
+        overflow: hidden;
+        border-radius: 12px;
+        margin-bottom: 0.75rem;
+        width: 100%;
+        aspect-ratio: 3/4;
+        background: #f3f3f3;
+      }
+      .thumb-slide {
+        display: none;
+        width: 100%;
+        height: 100%;
+      }
+      .thumb-slide.active {
+        display: block;
+      }
+      .thumb-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .thumb-dots {
+        position: absolute;
+        bottom: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 6px;
+      }
+      .thumb-dots button {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        border: none;
+        background: #fff;
+        opacity: 0.5;
+        cursor: pointer;
+      }
+      .thumb-dots button.active {
+        opacity: 1;
+      }
+      .product-actions {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .btn.outline {
+        background: transparent;
+        color: var(--rosa);
+        border: 2px solid var(--rosa);
+      }
+      .btn.outline:hover {
+        color: #fff;
+        background: var(--rosa);
+      }
+</style>
+  </head>
+
+  <body>
+    <header class="container">
+      <div class="topbar">
+        <a class="back-link" href="../index.html">← Inicio</a>
+        <h1 class="page-title">Jeans Skinny</h1>
+      </div>
+      <p>Catálogo de la categoría Skinny.</p>
+    </header>
+
+<!-- ====== Barra de búsqueda y filtros (pegar debajo del header) ====== -->
+<div class="toolbar container">
+  <span class="badge">Skinny</span>
+
+  <label>Talla:
+    <select id="f-size">
+      <option value="">Todas</option>
+      <option>34</option><option>36</option><option>38</option>
+      <option>40</option><option>42</option><option>44</option>
+    </select>
+  </label>
+
+  <label>Color:
+    <select id="f-color">
+      <option value="">Todos</option>
+      <option value="azul">Azul</option>
+      <option value="negro">Negro</option>
+      <option value="gris">Gris</option>
+        <option value="gris">Celeste</option>
+        <option value="gris">Gráfito</option>
+    </select>
+  </label>
+
+  <label>Orden:
+    <select id="f-sort">
+      <option value="name">Nombre</option>
+      <option value="priceAsc">Precio ↑</option>
+      <option value="priceDesc">Precio ↓</option>
+    </select>
+  </label>
+
+  <input id="f-q" type="search" placeholder="Buscar modelo...">
+</div>
+
+
+    <main class="container">
+      <!-- Grid de productos con mini-slides y tallas -->
+      <section id="catalogo" class="grid">
+        <!-- NOVO -->
+        <article
+          class="card product"
+          data-sku="12345708L"
+          data-name="Novo"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="6"
+        >
+          <div class="thumb-slider" data-autoplay="true">
+            <div class="thumb-slide active">
+              <img src="../img/skinny/novo1.jpg" alt="Novo — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/novo2.jpg" alt="Novo — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/novo3.jpg" alt="Novo — trasero" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/novo4.jpg" alt="Novo — detalle" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>NOVO</h2>
+          <p class="muted">Tiro alto • Súper elasticado</p>
+          <p class="price" data-detalle="22990">$22.990</p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="novo.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- ROMA AZUL -->
+        <article
+          class="card product"
+          data-sku="12345706L"
+          data-name="Roma Azul"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="1"
+        >
+          <div class="thumb-slider" data-autoplay="true">
+            <div class="thumb-slide active">
+              <img src="../img/skinny/romaazul1.jpg" alt="Roma azul — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/romaazul2.jpg" alt="Roma azul — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/romaazul3.jpg" alt="Roma azul — trasero" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/romaazul4.jpg" alt="Roma azul — detalle" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>ROMA AZUL</h2>
+          <p class="muted">Tiro alto • Súper elasticado</p>
+          <p class="price" data-detalle="22990">$22.990</p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="roma.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- BORNERO -->
+        <article
+          class="card product"
+          data-sku="jeansbornero"
+          data-name="Bornero"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="1"
+        >
+          <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+            <!-- Badge Oferta -->
+            <div class="offer-badge">OFERTA</div>
+
+            <div class="thumb-slide active">
+              <img src="../img/skinny/bornero1.jpg" alt="Bornero — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/bornero2.jpg" alt="Bornero — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/bornero3.jpg" alt="Bornero — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/bornero4.jpg" alt="Bornero — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/bornero5.jpg" alt="Bornero — espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>BORNERO</h2>
+          <p class="muted">Push-Up • Tiro alto</p>
+          <!-- Precio con oferta -->
+          <p class="price">
+            <span class="price-old">$22.990</span>
+            <span class="price-new">$16.990</span>
+          </p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="bornero.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- TEXAS -->
+        <article
+          class="card product"
+          data-sku="12345784L"
+          data-name="Aruba"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="6"
+        >
+          <div class="thumb-slider" data-autoplay="true">
+            <div class="thumb-slide active">
+              <img src="../img/skinny/texas1.jpg" alt="Texas — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/texas2.jpg" alt="Texas — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/texas1.jpg" alt="Texas — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/texas4.jpg" alt="Texas — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/texas5.jpg" alt="Texas — espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>TEXAS</h2>
+          <p class="muted">Tiro alto • Push-Up</p>
+          <p class="price" data-detalle="22990">$22.990</p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="texas.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- MONACO -->
+        <article
+          class="card product"
+          data-sku="12345804L"
+          data-name="Monaco"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42"
+          data-stock="1"
+        >
+          <div class="thumb-slider" data-autoplay="true">
+              <div class="offer-badge">OFERTA</div>
+            <div class="thumb-slide active">
+              <img src="../img/skinny/monaco1.jpg" alt="Monaco — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/monaco2.jpg" alt="Monaco — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/monaco3.jpg" alt="Monaco — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/monaco4.jpg" alt="Monaco — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/monaco5.jpg" alt="Monaco — espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>MONACO</h2>
+          <!-- Precio con oferta -->
+          <p class="price">
+            <span class="price-old">$22.990</span>
+            <span class="price-new">$16.990</span>
+          </p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="monaco.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- ZARAGOSA BLOCK (OFERTA) -->
+        <article
+          class="card product"
+          data-sku="12345816L"
+          data-name="Zaragosa Black"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="1"
+        >
+          <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+            <!-- Badge Oferta -->
+            <div class="offer-badge">OFERTA</div>
+
+            <div class="thumb-slide active">
+              <img src="../img/skinny/zaragosablack1.jpg" alt="Zaragosa Black — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/zaragosablack2.jpg" alt="Zaragosa Black — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/zaragosablack3.jpg" alt="Zaragosa Black — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/zaragosablack4.jpg" alt="Zaragosa Black — espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>ZARAGOSA BLACK</h2>
+          <p class="muted">Push-Up • Tiro alto</p>
+          <!-- Precio con oferta -->
+          <p class="price">
+            <span class="price-old">$22.990</span>
+            <span class="price-new">$16.990</span>
+          </p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="zaragosa black.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- PANAMA -->
+        <article
+          class="card product"
+          data-sku="12345716L"
+          data-name="Panama"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="7"
+        >
+          <div class="thumb-slider" data-autoplay="true">
+            <div class="thumb-slide active">
+              <img src="../img/skinny/panama1.jpg" alt="Panama — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/panama2.jpg" alt="Panama — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/panama3.jpg" alt="Panama — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/panama4.jpg" alt="Panama — espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>PANAMA</h2>
+          <p class="muted">Push-Up • Tiro alto</p>
+          <p class="price" data-detalle="22990">22.990</p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="panama.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- MOSCU -->
+        <article
+          class="card product"
+          data-sku="12345765L"
+          data-name="Moscu"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="9"
+        >
+          <div class="thumb-slider" data-autoplay="true">
+            <div class="thumb-slide active">
+              <img src="../img/skinny/moscu1.jpg" alt="Moscu — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/moscu2.jpg" alt="Moscu — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/moscu3.jpg" alt="Moscu — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/moscu4.jpg" alt="Moscu — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/moscu5.jpg" alt="Moscu — espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>MOSCU</h2>
+          <p class="muted">Push-Up • Tiro alto</p>
+          <p class="price" data-detalle="22990">22.990</p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="moscu.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- BARILOCHE -->
+        <article
+          class="card product"
+          data-sku="12345836L"
+          data-name="Bariloche"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="6"
+        >
+          <div class="thumb-slider" data-autoplay="true">
+            <div class="thumb-slide active">
+              <img src="../img/skinny/bariloche1.jpg" alt="Bariloche — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/bariloche2.jpg" alt="Bariloche — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/bariloche3.jpg" alt="Bariloche — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/bariloche4.jpg" alt="Bariloche — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/bariloche5.jpg" alt="Bariloche — espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>BARILOCHE</h2>
+          <p class="muted">Push-Up • Tiro alto</p>
+          <p class="price" data-detalle="22990">22.990</p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="bariloche.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- ANASTASIA-->
+        <article
+          class="card product"
+          data-sku="12345727L"
+          data-name="Anastasia"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="1"
+        >
+          <div class="thumb-slider" data-autoplay="true">
+            <div class="thumb-slide active">
+              <img src="../img/skinny/anastasia1.jpg" alt="Anastasia — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/anastasia2.jpg" alt="Anastasia — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/anastasia3.jpg" alt="Anastasia — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/anastasia4.jpg" alt="Anastasia — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/anastasia5.jpg" alt="Anastasia — espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>ANASTASIA</h2>
+          <p class="muted">Push-Up • Tiro alto</p>
+          <p class="price" data-detalle="22990">22.990</p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="anastasia.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- DENVER -->
+        <article
+          class="card product"
+          data-sku="12345780L"
+          data-name="Denver"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="11"
+        >
+          <div class="thumb-slider" data-autoplay="true">
+            <div class="thumb-slide active">
+              <img src="../img/skinny/denver1.jpg" alt="Denver — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/denver2.jpg" alt="Denver — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/denver3.jpg" alt="Denver— espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/denver4.jpg" alt="Denver— espalda" />
+            </div>
+            <div class="slide">
+              <img src="../img/skinny/denver5.jpg" alt="DENVER — espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>DENVER</h2>
+          <p class="muted">Push-Up • Tiro alto</p>
+          <p class="price" data-detalle="22990">22.990</p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="denver.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- TOLEDO -->
+        <article
+          class="card product"
+          data-sku="12345833L"
+          data-name="Toledo"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="6"
+        >
+          <div class="thumb-slider" data-autoplay="true">
+            <div class="thumb-slide active">
+              <img src="../img/skinny/toledo1.jpg" alt="Toledo — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/toledo2.jpg" alt="Toledo — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/toledo3.jpg" alt="Toledo— espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/toledo4.jpg" alt="Toledo— espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/toledo5.jpg" alt="Toledo— espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>TOLEDO</h2>
+          <p class="muted">Push-Up • Tiro alto</p>
+          <p class="price" data-detalle="22990">22.990</p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="toledo.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- MONTEVIDEO -->
+        <article
+          class="card product"
+          data-sku="12345837L"
+          data-name="Montevideo"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="6"
+        >
+          <div class="thumb-slider" data-autoplay="true">
+            <div class="thumb-slide active">
+              <img src="../img/skinny/montevideo1.jpg" alt="Montevideo — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/montevideo2.jpg" alt="Montevideo — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/montevideo3.jpg" alt="Montevideo — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/montevideo4.jpg" alt="Montevideo — espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>MONTEVIDEO</h2>
+          <p class="muted">Push-Up • Tiro alto</p>
+          <p class="price" data-detalle="22990">22.990</p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="montevideo.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- NAVARRA -->
+        <article
+          class="card product"
+          data-sku="12345832L"
+          data-name="Navarra"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="6"
+        >
+          <div class="thumb-slider" data-autoplay="true">
+            <div class="thumb-slide active">
+              <img src="../img/skinny/navarra1.jpg" alt="Navarra — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/navarra2.jpg" alt="Navarra — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/navarra3.jpg" alt="Navarra — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/navarra4.jpg" alt="Navarra — espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>NAVARRA</h2>
+          <p class="muted">Push-Up • Tiro alto</p>
+          <p class="price" data-detalle="22990">22.990</p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="navarra.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- BARILOCHE BLACK -->
+        <article
+          class="card product"
+          data-sku="12345834L"
+          data-name="Bariloche Black"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="6"
+        >
+          <div class="thumb-slider" data-autoplay="true">
+            <div class="thumb-slide active">
+              <img src="../img/skinny/barilocheblack1.jpg" alt="Bariloche Black — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/barilocheblack2.jpg" alt="Bariloche Black — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/barilocheblack3.jpg" alt="Bariloche Black — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/barilocheblack4.jpg" alt="Bariloche Black — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/barilocheblack5.jpg" alt="Bariloche Black — espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>BARILOCHE BLACK</h2>
+          <p class="muted">Push-Up • Tiro alto</p>
+          <p class="price" data-detalle="22990">22.990</p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="bariloche black.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- ARUBA -->
+        <article
+          class="card product"
+          data-sku="12345802L"
+          data-name="Aruba"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="6"
+        >
+          <div class="thumb-slider" data-autoplay="true">
+            <div class="thumb-slide active">
+              <img src="../img/skinny/aruba1.jpg" alt="Aruba— frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/aruba2.jpg" alt="Aruba — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/aruba3.jpg" alt="Aruba — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/aruba4.jpg" alt="Aruba — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/aruba5.jpg" alt="Aruba — espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>ARUBA</h2>
+          <p class="muted">Push-Up • Tiro alto</p>
+          <p class="price" data-detalle="22990">22.990</p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="aruba.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- ROMA GRIS -->
+        <article
+          class="card product"
+          data-sku="12345717L"
+          data-name="Roma gris"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="1"
+        >
+          <div class="thumb-slider" data-autoplay="true">
+            <div class="thumb-slide active">
+              <img src="../img/skinny/romagris1.jpg" alt="Roma gris— frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/romagris2.jpg" alt="Roma gris — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/romagris3.jpg" alt="Roma gris — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/romagri4.jpg" alt="Roma gris — espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>ROMA GRIS</h2>
+          <p class="muted">Push-Up • Tiro alto</p>
+          <p class="price" data-detalle="22990">22.990</p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="roma gris.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- ROSARIO (OFERTA) -->
+        <article
+          class="card product"
+          data-sku="12345706L"
+          data-name="Rosario"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="1"
+        >
+          <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+            <!-- Badge Oferta -->
+            <div class="offer-badge">OFERTA</div>
+
+            <div class="thumb-slide active">
+              <img src="../img/skinny/rosario1.jpg" alt="Rosario — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/rosario2.jpg" alt="Rosario — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/rosario3.jpg" alt="Rosario — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/rosario4.jpg" alt="Rosario — espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>ROSARIO</h2>
+          <p class="muted">Push-Up • Tiro alto</p>
+          <!-- Precio con oferta -->
+          <p class="price">
+            <span class="price-old">$22.990</span>
+            <span class="price-new">$16.990</span>
+          </p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="rosario.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- CORDOVA (OFERTA) -->
+        <article
+          class="card product"
+          data-sku="12345787L"
+          data-name="Cordova"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="1"
+        >
+          <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+            <!-- Badge Oferta -->
+            <div class="offer-badge">OFERTA</div>
+
+            <div class="thumb-slide active">
+              <img src="../img/skinny/cordova1.jpg" alt="Cordova — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/cordova2.jpg" alt="Cordova — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/cordova3.jpg" alt="Cordova — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/cordova4.jpg" alt="Cordova — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/cordova5.jpg" alt="Cordova — espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>CORDOVA</h2>
+          <p class="muted">Push-Up • Tiro alto</p>
+          <!-- Precio con oferta -->
+          <p class="price">
+            <span class="price-old">$22.990</span>
+            <span class="price-new">$16.990</span>
+          </p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="cordova.html">Ver detalles</a>
+          </div>
+        </article>
+
+        <!-- ZARAGOSA (OFERTA) -->
+        <article
+          class="card product"
+          data-sku="12345812L"
+          data-name="Zaragosa"
+          data-detalle="22990"
+          data-sizes="34,36,38,40,42,44"
+          data-stock="1"
+        >
+          <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+            <!-- Badge Oferta -->
+            <div class="offer-badge">OFERTA</div>
+
+            <div class="thumb-slide active">
+              <img src="../img/skinny/zaragosa1.jpg" alt="Zaragosa — frente" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/zaragosa2.jpg" alt="Zaragosa — detalle" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/zaragosa3.jpg" alt="Zaragosa — espalda" />
+            </div>
+            <div class="thumb-slide">
+              <img src="../img/skinny/zaragosa4.jpg" alt="Zaragosa — espalda" />
+            </div>
+            <div class="thumb-dots"></div>
+          </div>
+          <h2>ZARAGOSA</h2>
+          <p class="muted">Push-Up • Tiro alto</p>
+          <!-- Precio con oferta -->
+          <p class="price">
+            <span class="price-old">$22.990</span>
+            <span class="price-new">$16.990</span>
+          </p>
+          <div class="product-actions">
+            <a
+              class="btn"
+              href=""
+              onclick="comprarCard(this)"
+              target="_blank"
+              rel="noopener"
+              >Comprar por WhatsApp</a
+            >
+            <a class="btn outline" href="zaragosa.html">Ver detalles</a>
+          </div>
+        </article>
+
+
+         <!-- CARD: Ártico Roto -->
+    <article class="card product"
+      data-sku="12345707R" data-name="Ártico Roto"
+      data-color="blanco" data-price="22990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+       <!-- Badge Oferta -->
+       <div class="offer-badge">OFERTA</div>
+        <div class="thumb-slide active"><img src="../img/skinny-rotos/articoroto1.jpg" alt="Ártico Roto — frente"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/articoroto2.jpg" alt="Ártico Roto — detalle"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/articoroto3.jpg" alt="Ártico Roto — costado"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/articoroto4.jpg" alt="Ártico Roto — espalda"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/articoroto5.jpg" alt="Ártico Roto — look"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>ÁRTICO ROTO</h3>
+      <p class="muted">Push-Up • Tiro alto</p>
+          <!-- Precio con oferta -->
+          <p class="price">
+            <span class="price-old">$22.990</span>
+            <span class="price-new">$16.990</span>
+          </p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../skinny-rotos/artico.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD: Aruba Roto -->
+    <article class="card product"
+      data-sku="12345802R" data-name="Aruba"
+      data-color="azul-celeste" data-price="22990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/skinny-rotos/arubaroto1.jpg" alt="Aruba Roto — frente"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/arubaroto2.jpg" alt="Aruba Roto — detalle"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/arubaroto3.jpg" alt="Aruba Roto — costado"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/arubaroto4.jpg" alt="Aruba Roto — espalda"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/arubaroto5.jpg" alt="Aruba Roto — look"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>ARUBA ROTO</h3>
+      <p class="muted">Skinny • Tiro alto • Rotos</p>
+      <p class="price">$22.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../skinny-rotos/arubaroto.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD: Bahía Roto -->
+    <article class="card product"
+      data-sku="12345723R" data-name="Bahía Roto"
+      data-color="azul" data-price="22990"
+      data-sizes="34,36,38,40,42,44" data-stock="8">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/skinny-rotos/bahiaroto1.jpg" alt="Bahía Roto — frente"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/bahiaroto2.jpg" alt="Bahía Roto — detalle"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/bahiaroto3.jpg" alt="Bahía Roto — costado"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/bahiaroto4.jpg" alt="Bahía Roto — espalda"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/bahiaroto5.jpg" alt="Bahía Roto — look"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>BAHÍA</h3>
+      <p class="muted">Skinny • Tiro alto • Rotos</p>
+      <p class="price">$22.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../skinny-rotos/denverroto.html">Ver detalles</a>
+      </div>
+    </article>
+
+     <!-- CARD: Denver Roto -->
+     <article class="card product"
+      data-sku="12345780R" data-name="Denver Roto"
+      data-color="azul" data-price="22990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/skinny-rotos/denverroto1.jpg" alt="Denver Roto — frente"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/denverroto2.jpg" alt="Denver Roto — detalle"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/denverroto3.jpg" alt="Denver Roto — costado"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/denverroto4.jpg" alt="Denver Roto — espalda"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>DENVER ROTO </h3>
+      <p class="muted">Skinny • Tiro alto • Rotos</p>
+      <p class="price">$22.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../skinny-rotos/denverroto.html">Ver detalles</a>
+      </div>
+    </article>
+
+      <!-- CARD: ICE -->
+     <article class="card product"
+      data-sku="12345718R" data-name="Ice"
+      data-color="celeste" data-price="22990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true">
+          <div class="offer-badge">OFERTA</div>
+        <div class="thumb-slide active"><img src="../img/skinny-rotos/ice1.jpg" alt="Ice — frente"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/ice2.jpg" alt="Ice — detalle"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/ice3.jpg" alt="Ice — costado"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/ice4.jpg" alt="Ice — espalda"></div>
+         <div class="thumb-slide"><img src="../img/skinny-rotos/ice5.jpg" alt="Ice — espalda"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>ICE </h3>
+        <p class="muted">Push-Up • Tiro alto • Rotos</p>
+       <p class="price">
+            <span class="price-old">$22.990</span>
+            <span class="price-new">$16.990</span>
+          </p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../skinny-rotos/ice.html">Ver detalles</a>
+      </div>
+    </article>
+
+<!-- CARD: Montevideo Roto -->
+     <article class="card product"
+      data-sku="12345837R" data-name="Montevideo Roto"
+      data-color="Gráfito" data-price="22990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/skinny-rotos/montevideo1.jpg" alt="Montevideo roto — frente"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/montevideo2.jpg" alt="Montevideo roto — detalle"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/montevideo3.jpg" alt="Montevideo roto — costado"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/montevideo4.jpg" alt="Montevideo roto — espalda"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/montevideo5.jpg" alt="Montevideo roto — espalda"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>MONTEVIDEO ROTO </h3>
+      <p class="muted">Skinny • Tiro alto • Rotos</p>
+      <p class="price">$22.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../skinny-rotos/montevideoroto.html">Ver detalles</a>
+      </div>
+    </article>
+
+<!-- CARD: Novo Roto -->
+     <article class="card product"
+      data-sku="12345708R" data-name="Novo Roto"
+      data-color="negro" data-price="22990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/skinny-rotos/novoroto1.jpg" alt="Novo roto — frente"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/novoroto2.jpg" alt="Novo roto — detalle"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/novoroto3.jpg" alt="Novo roto — costado"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/novoroto4.jpg" alt="Novo roto — espalda"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>NOVO ROTO </h3>
+      <p class="muted">Skinny • Tiro alto • Rotos</p>
+      <p class="price">$22.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../skinny-rotos/novoroto.html">Ver detalles</a>
+      </div>
+    </article>
+
+      <!-- CARD: PERUGIA -->
+     <article class="card product"
+      data-sku="12345777R" data-name="Perugia"
+      data-color="azul" data-price="22990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="offer-badge">OFERTA</div>
+        <div class="thumb-slide active"><img src="../img/skinny-rotos/perugia1.jpg" alt="Perugia — frente"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/perugia2.jpg" alt="Perugia — detalle"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/perugia3.jpg" alt="Perugia — costado"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/perugia4.jpg" alt="Perugia — espalda"></div>
+         <div class="thumb-slide"><img src="../img/skinny-rotos/perugia5.jpg" alt="Perugia — espalda"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>PERUGIA</h3>
+      <p class="muted">Skinny • Tiro alto • Rotos</p>
+       <p class="price">
+            <span class="price-old">$22.990</span>
+            <span class="price-new">$16.990</span>
+          </p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../skinny-rotos/perugia.html">Ver detalles</a>
+      </div>
+    </article>
+
+<!-- CARD: Roma Gris -->
+     <article class="card product"
+      data-sku="12345717R" data-name="Roma Gris Roto"
+      data-color="gris" data-price="22990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/skinny-rotos/romagrisroto1.jpg" alt="Roma Gris roto — frente"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/romagrisroto2.jpg" alt="Roma Gris roto — detalle"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/romagrisroto3.jpg" alt="Roma Gris roto — costado"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/romagrisroto4.jpg" alt="Roma Gris roto — espalda"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/romagrisroto5.jpg" alt="Roma Gris roto — espalda"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>ROMA GRIS ROTO </h3>
+      <p class="muted">Skinny • Tiro alto • Rotos</p>
+      <p class="price">$22.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../skinny-rotos/romagris.html">Ver detalles</a>
+      </div>
+    </article>
+
+<!-- CARD: SEVILLA -->
+     <article class="card product"
+      data-sku="12345817R" data-name="Sevilla"
+      data-color="celeste" data-price="22990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/skinny-rotos/sevilla1.jpg" alt="Sevilla roto — frente"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/sevilla2.jpg" alt="Sevilla — detalle"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/sevilla3.jpg" alt="Sevilla — costado"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/sevilla4.jpg" alt="Sevilla — espalda"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/sevilla5.jpg" alt="Sevilla — espalda"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>SEVILLA </h3>
+      <p class="muted">Skinny • Tiro alto • Rotos</p>
+      <p class="price">$22.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../skinny-rotos/sevilla.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD: TEXAS -->
+     <article class="card product"
+      data-sku="12345784R" data-name="Texas Roto"
+      data-color="celeste" data-price="22990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true">
+        <div class="thumb-slide active"><img src="../img/skinny-rotos/texas1.jpg" alt="Texas Roto — frente"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/texas2.jpg" alt="Texas Roto - lado"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/texas3.jpg" alt="Texas Roto — costado"></div>
+        <div class="thumb-slide"><img src="../img/skinny-rotos/texas4.jpg" alt="Texas Roto — espalda"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>TEXAS ROTO</h3>
+      <p class="muted">Skinny • Tiro alto • Rotos</p>
+      <p class="price">$22.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../skinny-rotos/texasroto.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD: FLORENCIA (OFERTA) -->
+    <article class="card product"
+      data-sku="12345795L" data-name="Florencia"
+      data-color="azul" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+        <div class="offer-badge">OFERTA</div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/florencia1.jpg" alt="florencia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/florencia2.jpg" alt="florencia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/florencia3.jpg" alt="florencia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/florencia4.jpg" alt="florencia — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/florencia5.jpg" alt="florencia — frente"></div>
+       
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>FLORENCIA</h3>
+      <p class="muted">Skinny • Tiro alto • Trenzado</p>
+      <p class="price">
+        <span class="price-old">$23.990</span>
+        <span class="price-new">$17.990</span>
+      </p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../skinny-trenzados/florencia.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD: Marsella -->
+    <article class="card product"
+      data-sku="12345783L" data-name="Marsella"
+      data-color="negro" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/marsella1.jpg" alt="marsella — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/marsella2.jpg" alt="marsella — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/marsella3.jpg" alt="marsella — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/marsella4.jpg" alt="marsella — frente"></div>
+       
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>MARSELLA</h3>
+      <p class="muted">Skinny • Tiro alto • Trenzado</p>
+      <p class="price">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../skinny-trenzados/marsella.html">Ver detalles</a>
+      </div>
+    </article>
+
+   
+
+    <!-- CARD: Siena -->
+    <article class="card product"
+      data-sku="12345782" data-name="Siena"
+      data-color="gris" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/siena1.jpg" alt="Siena — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/siena2.jpg" alt="Siena — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/siena3.jpg" alt="Siena — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/siena4.jpg" alt="Siena — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/siena5.jpg" alt="Siena — frente"></div>
+       
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>SIENA</h3>
+      <p class="muted">Skinny • Tiro alto • Trenzado</p>
+      <p class="price">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../skinny-trenzados/siena.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD:SIENA ROTO-->
+    <article class="card product"
+      data-sku="12345781R" data-name="Siena roto"
+      data-color="gris" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/sienaroto1.jpg" alt="Siena roto — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/sienaroto2.jpg" alt="Siena roto — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/sienaroto3.jpg" alt="Siena roto — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/sienaroto4.jpg" alt="Siena roto — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/sienaroto5.jpg" alt="Siena roto — frente"></div>
+       
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>SIENA ROTO</h3>
+      <p class="muted">Skinny • Tiro alto • Trenzado • Roto</p>
+      <p class="price">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../skinny-trenzados/siena-roto.html">Ver detalles</a>
+      </div>
+    </article>
+
+       <!-- CARD:TRENTO-->
+    <article class="card product"
+      data-sku="12345889L" data-name="Trento"
+      data-color="azul" data-price="23990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/trento1.jpg" alt="trento — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/trento2.jpg" alt="trento — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/trento3.jpg" alt="trento — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/trento4.jpg" alt="trento — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/trento5.jpg" alt="trento — frente"></div>
+        <div class="thumb-slide active"><img src="../img/skinny-trenzados/trento6.jpg" alt="trento — frente"></div>
+      
+       
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>TRENTO</h3>
+      <p class="muted">Skinny • Tiro alto • Trenzado </p>
+      <p class="price">$23.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../skinny-trenzados/trento.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD: Milan (OFERTA) -->
+    <article class="card product"
+      data-sku="12345757L" data-name="Milan"
+      data-color="gráfito" data-price="22990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+        <div class="offer-badge">OFERTA</div>
+        <div class="thumb-slide active"><img src="../img/cargos/milan1.jpg" alt="Milan — frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/milan2.jpg" alt="Milan — frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/milan3.jpg" alt="Milan — frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/milan4.jpg" alt="Milan — frente"></div>
+        <div class="thumb-slide active"><img src="../img/cargos/milan5.jpg" alt="Milan — frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>MILAN</h3>
+      <p class="muted">Cargo • Skinny </p>
+      <p class="price">
+        <span class="price-old">$22.990</span>
+        <span class="price-new">$17.990</span>
+      </p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../Cargos/milan.html">Ver detalles</a>
+      </div>
+    </article>
+
+     <!-- CARD: Queens (OFERTA) -->
+    <article class="card product"
+      data-sku="12345800L" data-name="Queens"
+      data-color="azul" data-price="22990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+        <div class="offer-badge">OFERTA</div>
+        <div class="thumb-slide active"><img src="../img/cargos/queens1.jpg" alt="Queens — frente"></div>
+       <div class="thumb-slide active"><img src="../img/cargos/queens2.jpg" alt="Queens — frente"></div>
+       <div class="thumb-slide active"><img src="../img/cargos/queens3.jpg" alt="Queens — frente"></div>
+       <div class="thumb-slide active"><img src="../img/cargos/queens4.jpg" alt="Queens — frente"></div>
+       <div class="thumb-slide active"><img src="../img/cargos/queens5.jpg" alt="Queens — frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>QUEENS</h3>
+      <p class="muted">Cargo • Skinny </p>
+      <p class="price">
+        <span class="price-old">$22.990</span>
+        <span class="price-new">$17.990</span>
+      </p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../Cargos/queens.html">Ver detalles</a>
+      </div>
+    </article>
+
+      </section>
+    </main>
+
+    <footer class="container">
+      <p>© <span id="year"></span> BLU Denim*</p>
+    </footer>
+
+    <script src="../main.js"></script>
+
+    <script>
+/* === Búsqueda, filtros y orden para el catálogo Skinny === */
+(function(){
+  const grid   = document.getElementById('catalogo');
+  const fSize  = document.getElementById('f-size');
+  const fColor = document.getElementById('f-color');
+  const fSort  = document.getElementById('f-sort');
+  const fQ     = document.getElementById('f-q');
+
+  if (!grid) return;
+
+  function getName(card){
+    const dn = (card.dataset.name || '').trim();
+    if (dn) return dn.toLowerCase();
+    const t = card.querySelector('h1,h2,h3');
+    return (t ? t.textContent : '').trim().toLowerCase();
+  }
+
+  function getPrice(card){
+    if (card.dataset.price)   return parseInt(card.dataset.price, 10);
+    if (card.dataset.detalle) return parseInt(card.dataset.detalle, 10);
+    const p = card.querySelector('.price');
+    if (p){
+      const nums = p.textContent.replace(/\./g,'').match(/\d+/g);
+      if (nums && nums.length) return parseInt(nums[nums.length-1], 10);
+    }
+    return Number.MAX_SAFE_INTEGER;
+  }
+
+  function apply(){
+    const q     = (fQ?.value || '').trim().toLowerCase();
+    const size  = (fSize?.value || '').trim();
+    const color = (fColor?.value || '').trim().toLowerCase();
+    const sort  = (fSort?.value || 'name');
+
+    const items = Array.from(grid.querySelectorAll('.product'));
+
+    items.forEach(card=>{
+      const name  = getName(card);
+      const sizes = (card.dataset.sizes || '').split(',').map(s=>s.trim());
+      const cc    = (card.dataset.color || '').toLowerCase();
+
+      let show = true;
+      if (q    && !name.includes(q))                           show = false;
+      if (size && (!sizes.length || !sizes.includes(size)))    show = false;
+      if (color && cc !== color)                               show = false;
+
+      card.style.display = show ? '' : 'none';
+      card.dataset._sortname  = name;
+      card.dataset._sortprice = String(getPrice(card));
+    });
+
+    const visibles = items.filter(el => el.style.display !== 'none');
+    visibles.sort((a,b)=>{
+      if (sort === 'priceAsc')  return (+a.dataset._sortprice) - (+b.dataset._sortprice);
+      if (sort === 'priceDesc') return (+b.dataset._sortprice) - (+a.dataset._sortprice);
+      return (a.dataset._sortname || '').localeCompare(b.dataset._sortname || '');
+    }).forEach(el => grid.appendChild(el));
+  }
+
+  ['input','change'].forEach(evt=>{
+    fQ?.addEventListener(evt, apply);
+    fSize?.addEventListener(evt, apply);
+    fColor?.addEventListener(evt, apply);
+    fSort?.addEventListener(evt, apply);
+  });
+
+  apply();
+})();
+</script>
+
+  </body>
+</html>
+
+
+

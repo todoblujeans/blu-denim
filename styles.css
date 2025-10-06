@@ -1,0 +1,533 @@
+:root {
+  --bg: #faf9f8;
+  --card: #ffffff;
+  --text: #333333;
+  --muted: #777777;
+  --rosa: #f8a5c2;   /* rosa pastel suave */
+  --rosa-strong: #f78fb3; /* hover un poco más fuerte */
+}
+
+/* Marca de agua fija, grande y muy tenue */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("img/logo.jpg") center center no-repeat;
+  background-size: 700px; /* tamaño en escritorio */
+  opacity: 0.03;          /* muy tenue */
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Ajuste para pantallas pequeñas */
+@media (max-width: 768px) {
+  body::before {
+    background-size: 300px; /* más pequeño en celular */
+  }
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+header { text-align: left; padding: 2rem 1rem 1rem; }
+
+.logo-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: flex-start; /* clásico: logo izq, título der */
+}
+
+.logo-header .logo { height: 80px; width: auto; }
+
+header h1 {
+  font-size: 5rem;  /* título grande */
+  margin: 0;
+  letter-spacing: 3px;
+}
+
+/* Menú superior */
+.topnav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1rem 0 0.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+.topnav a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 600;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  transition: background-color .2s ease, color .2s ease;
+}
+.topnav a:hover {
+  background-color: var(--rosa);
+  color: #fff;
+}
+.topnav i { margin-right: 4px; font-size: 1rem; }
+
+/* Botones generales unificados */
+.btn,
+#ir-arriba {
+  display: inline-block;
+  background-color: var(--rosa);
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover,
+#ir-arriba:hover {
+  background-color: var(--rosa-strong);
+  transform: translateY(-2px);
+}
+
+/* Botón flotante "Ir arriba" */
+#ir-arriba {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 24px;
+  display: none; /* visible al hacer scroll */
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+#ir-arriba .material-icons {
+  font-size: 28px;
+  line-height: 48px;
+}
+
+/* Grids y tarjetas */
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.card {
+  background: var(--card);
+  padding: 1rem;
+  border-radius: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  text-align: center;
+}
+.muted { color: var(--muted); font-size: .9rem; }
+
+/* Slider Más Vendidos */
+.slider { margin: 2rem 0; text-align: center; }
+.slider h2 { margin-bottom: 1rem; }
+
+.slider-container {
+  position: relative;
+  width: 100%;
+  max-width: 350px;   /* ideal para fotos verticales */
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.slide { display: none; width: 100%; }
+.slide.active { display: block; }
+.slide img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+/* Flechas del slider */
+.nav {
+  position:absolute; top:50%; transform:translateY(-50%);
+  background:rgba(0,0,0,.45); color:#fff; border:none; width:36px; height:36px;
+  border-radius:999px; display:grid; place-items:center; cursor:pointer;
+  transition:opacity .15s ease; opacity:.85;
+}
+.nav:hover{ opacity:1; }
+.nav.prev{ left:8px; }
+.nav.next{ right:8px; }
+
+/* Puntos del slider (rosa) */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 1rem 0 0;
+}
+.dots button {
+  width: 12px; height: 12px; border-radius: 50%; border: none;
+  background-color: var(--rosa);
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.2s ease;
+}
+.dots button.active {
+  opacity: 1;
+  transform: scale(1.2);
+  background-color: var(--rosa-strong);
+}
+.dots button:hover { opacity: 0.8; }
+
+/* Responsivo */
+@media (max-width: 768px) {
+  header { text-align: center; }
+  .logo-header { justify-content: center; }
+}
+/* Aviso para compras por mayor (con botón cerrar) */
+.mayor-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--rosa);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin: 0.5rem 0 1rem;
+  font-weight: 500;
+}
+.mayor-alert .icon {
+  font-weight: 700;
+  line-height: 1;
+  margin-top: 2px;
+}
+.mayor-alert .text {
+  flex: 1;
+}
+.mayor-alert strong {
+  font-weight: 700; /* negrita */
+}
+.mayor-alert .close-alert {
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1;
+  transition: background 0.2s ease;
+}
+.mayor-alert .close-alert:hover {
+  background: rgba(255,255,255,0.35);
+}
+/* ===== Aviso para compras por mayor (con botón cerrar) ===== */
+.mayor-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--rosa);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin: 0.5rem 0 1rem;
+  font-weight: 500;
+}
+.mayor-alert .icon {
+  font-weight: 700;
+  line-height: 1;
+  margin-top: 2px;
+}
+.mayor-alert .text { flex: 1; }
+.mayor-alert strong { font-weight: 700; }
+.mayor-alert .close-alert {
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1;
+  transition: background 0.2s ease;
+}
+.mayor-alert .close-alert:hover { background: rgba(255,255,255,0.35); }
+
+/* ===== Selector de tallas ===== */
+.size-picker {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: .25rem 0 0.75rem;
+}
+.size-picker label { font-weight: 600; }
+.size-select {
+  padding: .5rem .6rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background: #fff;
+  font-weight: 600;
+}
+.size-select:focus {
+  outline: none;
+  border-color: var(--rosa-strong);
+  box-shadow: 0 0 0 3px rgba(247, 143, 179, 0.25);
+}
+/* ===== Alerta por selección de talla 46 ===== */
+.talla-alert {
+  display: none;            /* se controla por JS */
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--rosa);
+  color: #fff;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  margin: 0.35rem 0 0.75rem;
+  font-weight: 500;
+}
+.talla-alert .icon {
+  font-weight: 700;
+  line-height: 1;
+  margin-top: 2px;
+}
+.talla-alert .text { flex: 1; }
+.talla-alert strong { font-weight: 700; }
+/* ===== Selector de tallas ===== */
+.size-picker {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: .25rem 0 0.75rem;
+}
+.size-picker label { font-weight: 600; }
+.size-select {
+  padding: .5rem .6rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background: #fff;
+  font-weight: 600;
+}
+.size-select:focus {
+  outline: none;
+  border-color: var(--rosa-strong);
+  box-shadow: 0 0 0 3px rgba(247, 143, 179, 0.25);
+}
+/* ===== Selector de tallas ===== */
+.size-picker {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: .25rem 0 0.75rem;
+}
+.size-picker label { font-weight: 600; }
+.size-select {
+  padding: .5rem .6rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background: #fff;
+  font-weight: 600;
+}
+.size-select:focus {
+  outline: none;
+  border-color: var(--rosa-strong);
+  box-shadow: 0 0 0 3px rgba(247, 143, 179, 0.25);
+}
+
+/* ===== Botón volver arriba ===== */
+.to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 999px;
+  background: var(--rosa, #f78fb3);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0,0,0,.15);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+  opacity: 0;
+  transform: translateY(8px);
+  visibility: hidden;
+  z-index: 9999;
+}
+.to-top:hover {
+  filter: brightness(0.95);
+}
+.to-top.show {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+/* ===== Bajo stock ===== */
+.stock-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--rosa-strong, #f78fb3);
+  color: #fff;
+  font-weight: 700;
+  font-size: .75rem;
+  padding: .35rem .55rem;
+  border-radius: 999px;
+  box-shadow: 0 6px 14px rgba(0,0,0,.12);
+}
+
+.stock-note {
+  margin: .35rem 0 .2rem;
+  font-size: .9rem;
+  color: #c04d6f; /* tono cercano al rosa para aviso */
+  font-weight: 600;
+}
+.stock-note small { font-weight: 500; opacity: .9; }
+:root{
+  --fucsia: #e91e63; /* fucsia para ofertas */
+}
+
+/* Precio con oferta */
+.price .price-old{
+  text-decoration: line-through;
+  color: #9a9a9a;
+  margin-right: .5rem;
+  font-weight: 500;
+}
+.price .price-new{
+  color: var(--fucsia);
+  font-weight: 800;
+}
+
+/* Badge Oferta (opcional, en la tarjeta) */
+.offer-badge{
+  position:absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--fucsia);
+  color:#fff;
+  font-size:.75rem;
+  font-weight: 700;
+  padding:.35rem .6rem;
+  border-radius:999px;
+  box-shadow: 0 6px 14px rgba(0,0,0,.12);
+}
+/* Modelos similares */
+.related {
+  margin-top: 2rem;
+}
+.related h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.related .card h3 {
+  margin: .5rem 0 .25rem;
+}
+.toolbar select,
+.toolbar input[type="text"] {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 999px; /* 👈 esto los hace redonditos */
+  outline: none;
+  font-size: 0.95rem;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.toolbar select:focus,
+.toolbar input[type="text"]:focus {
+  border-color: var(--rosa);
+  box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.25); /* un halo rosado al enfocar */
+}
+/* --- Estilos barra búsqueda --- */
+.toolbar input[type="text"] {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 999px;   /* 👈 hace que sea redondita */
+  outline: none;
+  font-size: 0.95rem;
+  background: #fff;
+  min-width: 200px;       /* 👈 ancho mínimo para que no se vea muy chica */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.toolbar input[type="text"]:focus {
+  border-color: var(--rosa);
+  box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.25);
+}
+/* --- Pills para filtros y buscador --- */
+.toolbar select,
+.toolbar input[type="search"] {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 999px;           /* redondito */
+  background: #fff;
+  font-size: 1rem;
+  line-height: 1;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background-color .2s;
+  box-shadow: 0 1px 0 rgba(0,0,0,.02);
+}
+
+/* placeholder suave como el de la referencia */
+.toolbar input[type="search"]::placeholder { color: #a8a8a8; }
+
+/* hover/focus iguales en todos */
+.toolbar select:hover,
+.toolbar input[type="search"]:hover {
+  background: #fafafa;
+}
+
+.toolbar select:focus,
+.toolbar input[type="search"]:focus {
+  border-color: #d6d6d6;
+  box-shadow: 0 0 0 3px rgba(0,0,0,.06);
+}
+
+/* quita adornos nativos del search (chrome/safari) */
+.toolbar input[type="search"]::-webkit-search-decoration,
+.toolbar input[type="search"]::-webkit-search-cancel-button,
+.toolbar input[type="search"]::-webkit-search-results-button,
+.toolbar input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+}
+
+/* opcional: ancho mín del buscador */
+.toolbar input[type="search"] { min-width: 220px; }
+.fav-btn{
+  position:absolute; top:10px; right:10px;
+  border:none; background:#fff; width:34px; height:34px;
+  border-radius:999px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.15);
+  display:flex; align-items:center; justify-content:center; font-size:18px;
+}
+.fav-btn.is-fav{ color:#ff2f6e }
+.card .thumb-slider{ position:relative } /* asegura posicionamiento del botón */
+
+/* ❤️ Botón de favoritos en cards */
+.fav-btn{
+  border:none; background:#fff; color:#e53935; 
+  border:1px solid #ffd1d6; border-radius:999px;
+  padding:.4rem .6rem; font-weight:700; cursor:pointer;
+}
+.fav-btn:hover{ background:#fff5f6; }
+.fav-btn.active{ background:#e53935; color:#fff; border-color:#e53935; }
+

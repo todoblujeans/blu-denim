@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BLU Denim — Faldas y Shorts</title>
+
+  <!-- Fuentes y estilos globales (mismos del sitio) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+
+  <style>
+    /* ==== Mantiene el mismo look & feel ==== */
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    .back-link{color:#666;text-decoration:none;font-weight:600}
+    .back-link:hover{text-decoration:underline}
+
+    .toolbar{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:.75rem 0}
+    .toolbar select,.toolbar input{padding:.45rem .6rem;border:1px solid #ddd;border-radius:10px}
+    .badge{display:inline-block;font-size:.75rem;padding:.2rem .5rem;border-radius:999px;background:#111;color:#fff}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+    .card{border:1px solid #eee;border-radius:14px;padding:.75rem;text-align:center}
+    .product-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem}
+
+    /* Mini-slider en cards */
+    .thumb-slider{position:relative;overflow:hidden;border-radius:10px;width:100%;aspect-ratio:2/3;background:#f7f7f7;margin-bottom:.5rem}
+    .thumb-slide{display:none;width:100%;height:100%}
+    .thumb-slide.active{display:block}
+    .thumb-slide img{width:100%;height:100%;object-fit:cover}
+    .thumb-dots{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+    .thumb-dots button{width:5px;height:5px;border-radius:50%;border:none;background:#fff;opacity:.5;cursor:pointer}
+    .thumb-dots button.active{opacity:1}
+
+    /* Precios */
+    .price-old{color:#9aa0a6;text-decoration:line-through;margin-right:.4rem;font-weight:400}
+    .price-new{color:#e53935;font-weight:800}
+
+    /* Badge "¡Bajo stock!" */
+    .stock-badge{
+      position:absolute;
+      top:10px;
+      left:10px;
+      background:#ff5a8b;
+      color:#fff;
+      font-size:.8rem;
+      font-weight:700;
+      padding:.25rem .6rem;
+      border-radius:999px;
+      box-shadow:0 1px 2px rgba(0,0,0,.08);
+      pointer-events:none;
+    }
+  </style>
+</head>
+<body>
+<header class="container">
+  <div class="topbar">
+    <a class="back-link" href="../index.html">← Inicio</a>
+    <h1 style="margin:0;font-family:'Playfair Display',serif;">Faldas y shorts</h1>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Barra de filtros/orden -->
+  <div class="toolbar">
+    <span class="badge">Faldas y shorts</span>
+    <label>Talla:
+      <select id="f-size">
+        <option value="">Todas</option>
+        <option>34</option><option>36</option><option>38</option>
+        <option>40</option><option>42</option><option>44</option>
+      </select>
+    </label>
+    <label>Color:
+      <select id="f-color">
+        <option value="">Todos</option>
+        <option value="negro">Negro</option>
+        <option value="arena">Celeste</option>
+        <option value="verde">Azul</option>
+        <option value="gris">Gris</option>
+        <option value="caqui">Beige</option>
+      </select>
+    </label>
+    <label>Orden:
+      <select id="f-sort">
+        <option value="name">Nombre</option>
+        <option value="priceAsc">Precio ↑</option>
+        <option value="priceDesc">Precio ↓</option>
+      </select>
+    </label>
+    <input id="f-q" type="search" placeholder="Buscar modelo...">
+  </div>
+
+  <!-- Grid de productos -->
+  <section id="grid" class="grid">
+    <!-- CARD: FALDA GRIS-->
+    <article class="card product"
+      data-sku="faldagrist" data-name="Falda short gris"
+      data-color="gris" data-price="16990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+        <div class="thumb-slide active"><img src="../img/faldas-shorts/gris1.jpg" alt="falda short gris — frente"></div>
+        <div class="thumb-slide active"><img src="../img/faldas-shorts/gris2.jpg" alt="falda short gris — frente"></div>
+        <div class="thumb-slide active"><img src="../img/faldas-shorts/gris3.jpg" alt="falda short gris — frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>FALDA SHORT GRIS</h3>
+      <p class="muted">Cargo • Tiro alto • Short interior </p>
+      <p>
+        <p class="price">$16.990</p>
+    </p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../falda-short/falda-short-gris.html">Ver detalles</a>
+      </div>
+    </article>
+
+    <!-- CARD: Falda short negra(OFERTA) -->
+    <article class="card product"
+      data-sku="fshortt" data-name="Falda short negra"
+      data-color="negra" data-price="16990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+        <div class="thumb-slide active"><img src="../img/faldas-shorts/negro1.jpg" alt="falda short negra — frente"></div>
+         <div class="thumb-slide active"><img src="../img/faldas-shorts/negro2.jpg" alt="falda short negra — frente"></div>
+          <div class="thumb-slide active"><img src="../img/faldas-shorts/negro3.jpg" alt="falda short negra — frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>FALDA SHORT NEGRA</h3>
+      <p class="muted">Cargo • Tiro Alto • Short interior</p>
+      <p class="price">
+    <p class="price">$16.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../falda-short/falda-short-negra.html">Ver detalles</a>
+      </div>
+    </article>
+
+       <!-- CARD: Falda short celeste(OFERTA) -->
+    <article class="card product"
+      data-sku="fshortcelest" data-name="Falda short celeste"
+      data-color="celeste" data-price="16990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+        <div class="thumb-slide active"><img src="../img/faldas-shorts/celeste1.jpg" alt="falda short celeste — frente"></div>
+        <div class="thumb-slide active"><img src="../img/faldas-shorts/celeste2.jpg" alt="falda short celeste — frente"></div>
+        <div class="thumb-slide active"><img src="../img/faldas-shorts/celeste3.jpg" alt="falda short celeste — frente"></div>
+        <div class="thumb-slide active"><img src="../img/faldas-shorts/celeste4.jpg" alt="falda short celeste — frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>FALDA SHORT CELESTE</h3>
+      <p class="muted">Cargo • Tiro Alto • Short interior</p>
+      <p class="price">
+    <p class="price">$16.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../falda-short/falda-short-celeste.html">Ver detalles</a>
+      </div>
+    </article>
+
+       <!-- CARD: Falda short beige(OFERTA) -->
+    <article class="card product"
+      data-sku="faldabeiget" data-name="Falda short beige"
+      data-color="beige" data-price="16990"
+      data-sizes="34,36,38,40,42,44" data-stock="1">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+        <div class="thumb-slide active"><img src="../img/faldas-shorts/beige1.jpg" alt="falda short beige— frente"></div>
+         <div class="thumb-slide active"><img src="../img/faldas-shorts/beige2.jpg" alt="falda short beige— frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>FALDA SHORT BEIGE</h3>
+      <p class="muted">Cargo • Tiro Alto • Short interior</p>
+      <p class="price">
+    <p class="price">$16.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../falda-short/falda-short-beige.html">Ver detalles</a>
+      </div>
+    </article>
+
+     <!-- CARD: Falda short celeste(OFERTA) -->
+    <article class="card product"
+      data-sku="fshortcelest" data-name="Falda short azul"
+      data-color="azul" data-price="16990"
+      data-sizes="34,36,38,40,42,44" data-stock="10">
+      <div class="thumb-slider" data-autoplay="true" style="position: relative;">
+        <div class="thumb-slide active"><img src="../img/faldas-shorts/azul1.jpg" alt="falda short azul — frente"></div>
+        <div class="thumb-slide active"><img src="../img/faldas-shorts/azul2.jpg" alt="falda short azul — frente"></div>
+        <div class="thumb-slide active"><img src="../img/faldas-shorts/azul3.jpg" alt="falda short azul — frente"></div>
+        <div class="thumb-dots"></div>
+      </div>
+      <h3>FALDA SHORT AZUL</h3>
+      <p class="muted">Cargo • Tiro Alto • Short interior</p>
+      <p class="price">
+    <p class="price">$16.990</p>
+      <div class="product-actions">
+        <a class="btn" onclick="comprarCard(this)" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        <a class="btn outline" href="../falda-short/falda-short-azul.html">Ver detalles</a>
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<footer class="container">
+  <p>© <span id="year"></span> BLU Denim*</p>
+</footer>
+
+<!-- JS global del sitio -->
+<script src="../main.js"></script>
+<script>
+  // ==== Mini-sliders automáticos en las cards ====
+  (function(){
+    document.querySelectorAll('.thumb-slider').forEach((wrap)=>{
+      const slides = wrap.querySelectorAll('.thumb-slide');
+      const dotsC  = wrap.querySelector('.thumb-dots');
+      let i = 0; const dots = [];
+
+      function render(){
+        slides.forEach((s,idx)=> s.classList.toggle('active', idx===i));
+        dots.forEach((d,idx)=> d.classList.toggle('active', idx===i));
+      }
+      function next(){ i=(i+1)%slides.length; render(); }
+
+      slides.forEach((_, idx)=>{
+        const b = document.createElement('button');
+        b.addEventListener('click', ()=>{ i=idx; render(); restart(); });
+        dotsC.appendChild(b); dots.push(b);
+      });
+
+      let tt=null; function start(){ tt=setInterval(next, 3000); }
+      function stop(){ if(tt) clearInterval(tt); }
+      function restart(){ stop(); start(); }
+
+      wrap.addEventListener('mouseenter', stop);
+      wrap.addEventListener('mouseleave', start);
+      render(); start();
+    });
+  })();
+
+  // ====== Mostrar "¡Bajo stock!" según data-stock ======
+  (function(){
+    const UMBRAL = 5;
+    document.querySelectorAll('.product').forEach(card=>{
+      const stock = parseInt(card.dataset.stock || '999', 10);
+      if (stock <= UMBRAL) {
+        const slider = card.querySelector('.thumb-slider');
+        if (slider && !slider.querySelector('.stock-badge')) {
+          const badge = document.createElement('div');
+          badge.className = 'stock-badge';
+          badge.textContent = '¡Bajo stock!';
+          slider.appendChild(badge);
+        }
+      }
+    });
+  })();
+
+  // ==== Filtros y orden ====
+  (function(){
+    const grid  = document.getElementById('grid');
+    const fSize = document.getElementById('f-size');
+    const fColor= document.getElementById('f-color');
+    const fSort = document.getElementById('f-sort');
+    const fQ    = document.getElementById('f-q');
+
+    function apply(){
+      const q = (fQ.value||'').trim().toLowerCase();
+      const size = fSize.value;
+      const color= fColor.value;
+
+      const items = [...grid.querySelectorAll('.product')];
+      items.forEach(card=>{
+        const name  = (card.dataset.name||'').toLowerCase();
+        const sizes = (card.dataset.sizes||'').split(',');
+        const cc    = (card.dataset.color||'').toLowerCase();
+        let ok = true;
+        if (q && !name.includes(q)) ok = false;
+        if (size && !sizes.includes(size)) ok = false;
+        if (color && cc !== color) ok = false;
+        card.style.display = ok ? '' : 'none';
+      });
+
+      const visibles = items.filter(c=>c.style.display!=='none');
+      visibles.sort((a,b)=>{
+        if (fSort.value==='priceAsc')  return (+a.dataset.price)-(+b.dataset.price);
+        if (fSort.value==='priceDesc') return (+b.dataset.price)-(+a.dataset.price);
+        return (a.dataset.name||'').localeCompare(b.dataset.name||'');
+      }).forEach(el=>grid.appendChild(el));
+    }
+
+    [fSize,fColor,fSort,fQ].forEach(el=>el.addEventListener('input', apply));
+    apply();
+  })();
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
